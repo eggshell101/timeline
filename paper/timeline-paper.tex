@@ -1,0 +1,661 @@
+% Fill in every [bracketed] item before submission.
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib]{revtex4-2}
+\usepackage{amsmath,amssymb,amsthm,graphicx}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem*{vasy}{Theorem (Vasy)}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\erf}{\operatorname{erf}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\C}{\mathbb{C}1}
+\raggedbottom
+\begin{document}
+\title{When do quantum branches become indistinguishable?}
+\author{Kantipudi Charan Sai Sree}
+\email[Contact author: ]{[kantipudi.charan2025@vitstudent.ac.in]}
+\affiliation{School of Computer Science and Engineering, Vellore Institute of Technology, Vellore 632014, India}
+\begin{abstract}
+After a quantum measurement, how long can an observer still tell which outcome occurred? We describe the observables accessible from time $\tau$ on by a decreasing family of von Neumann algebras, and we measure how distinguishable two branches are by their trace distance $D_\tau$ on the algebra at $\tau$. This distance tends to zero for every pair of branches if and only if the tail of the family, the intersection of all its members, is trivial. This holds for free massive scalar fields and for the free electromagnetic field seen by an inertial observer in de Sitter space. For coherent states of a scalar field with mass $0<m<3H/2$ and a nonzero leading quasinormal amplitude, $D_\tau$ decays exactly as $e^{-\Delta H\tau}$, with $\Delta$ the lowest quasinormal exponent, and our upper and lower bounds differ at late times by a factor of 1.25. An oscillator memory loses its records too, even in the flat-space vacuum. A dipole memory with equal energies does need the horizon: to leading order in the coupling all its records decay in de Sitter space and none decay in an inertial thermal bath at the same temperature. We do not claim that interference between the branches returns.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Toss a quantum coin. Before anyone registers the outcome, the state has a ``heads'' part and a ``tails'' part. In the relative-state description~\cite{Everett1957} both survive as separate branches, while collapse models~\cite{Bassi2013} remove one of them. We keep both and ask about the observer. For how long can anything within the observer's reach still reveal which outcome occurred [Fig.~\ref{fig:pictures}(b)]?
+
+\begin{figure*}[t]
+\includegraphics[width=0.95\textwidth]{branch-pictures.png}
+\caption{Three pictures of branching (schematic, not to scale). (a) The usual tree. In (b) and (c) the distance between the two lines stands for the distinguishability $D$ of the branches to the observer, Eq.~\eqref{eq:M}. (b) Record loss. The records fade from everything the observer can access and $D$ falls toward 0, which is the case of a trivial tail algebra (Sec.~\ref{sec:law}). The lines are drawn separate to the end because both branches persist in the global state. (c) A record that never fades keeps $D$ above 0 (Sec.~\ref{sec:permanent}).}
+\label{fig:pictures}
+\end{figure*}
+
+Branches are usually thought to form a rooted tree, at least until the system thermalizes~\cite{Riedel2025}, and arguments from complexity suggest that they hardly ever recombine~\cite{Taylor2025}. Boddy, Carroll, and Pollack~\cite{Boddy2016} pointed out that a de Sitter patch settles into the vacuum, after which no further branching takes place. None of this is in dispute here. A closed system that evolves unitarily keeps orthogonal branches distinct forever, so the question only makes sense once we say which observables are available. We therefore work with the algebra of observables that an observer can still access, and find the following.
+
+(1) The degree of record loss is twice the minimum error made in identifying the outcome (Sec.~\ref{sec:tradeoff}). Records therefore cannot be lost at the moment of measurement (Sec.~\ref{sec:universal}).
+
+(2) All records are lost if and only if the accessible algebras have a trivial tail (Sec.~\ref{sec:law}). The mathematics behind this is known from Arveson~\cite{Arveson1997} and from the theory of quantum K-systems~\cite{Narnhofer1989,Narnhofer1990}. We use it as a criterion for branches.
+
+(3) In de Sitter space the tail is trivial for a free massive scalar field and for the electromagnetic field. For $0<m<3H/2$ the distinguishability decays at exactly the lowest quasinormal rate (Sec.~\ref{sec:ds}).
+
+(4) Records are still lost when the observer's memory is counted among the accessible observables (Sec.~\ref{sec:memory}). An oscillator memory coupled to a massless field forgets even in the flat-space vacuum, so a horizon is not required for this. The horizon matters for \emph{massive} fields, whose records an inertial observer in flat space would keep forever, and it supplies a temperature $H/2\pi$.
+
+Section~\ref{sec:previous} compares these results with earlier work, and the Appendix derives the bounds on $D_\tau$. We set $\hbar=c=k_B=1$.
+
+\section{Record loss and recoherence}\label{sec:tradeoff}
+Suppose outcomes $1$ and $2$ leave the world in normal states $\omega_1$ and $\omega_2$. Let $\mathcal M$ be the von Neumann algebra of all observables that an observer can access, including those of any memory. Define
+\begin{equation}
+D=\tfrac12\bigl\|(\omega_1-\omega_2)|_{\mathcal M}\bigr\|,\qquad R=1-D .
+\label{eq:M}
+\end{equation}
+Here $D$ is the trace distance between the restricted states, which we call their distinguishability, and $R$ is the degree of record loss. The branches are perfectly distinct when $D=1$, and no accessible observable depends on the outcome when $D=0$. By record loss we mean the limit $D\to0$. Recoherence, the return of interference between branches, is a different phenomenon and we make no claim about it.
+
+\begin{proposition}\label{prop:tradeoff}
+For equally likely outcomes, the smallest error probability with which a measurement in $\mathcal M$ can identify the outcome is $P_{\rm err}=R/2$.
+\end{proposition}
+\begin{proof}
+The Helstrom bound~\cite{Helstrom1969} gives $P_{\rm err}=\tfrac12(1-D)$, and some measurement attains it.
+\end{proof}
+
+Since $\mathcal M$ describes notebooks, brains, and detector clicks alike, the record is lost exactly to the extent that all of them fail. With more than two outcomes the statement applies to each pair. $D$ can only decrease when $\mathcal M$ shrinks.
+
+Decoherence is something else again: it removes the interference between branches and leaves $D$ untouched. Redundant records in the environment~\cite{Zurek2009} drive decoherence and stand in the way of record loss. Records and interference are linked in one direction only. If the two paths of an interferometer leave marker states with distinguishability $D$, the fringe visibility satisfies $V^2+D^2\le1$~\cite{Englert1996}, hence
+\begin{equation}
+V^2\le R(2-R).
+\label{eq:duality}
+\end{equation}
+A surviving record thus rules out interference. The converse is false, because $R=1$ allows visibility without producing any. What limits the visibility is how distinguishable the marker is in \emph{all} degrees of freedom, accessible or not. If a record is carried across a horizon, $D\to0$ for the observer, yet the marker states beyond the horizon remain orthogonal and $V$ stays zero. If a friend's record is erased before it spreads~\cite{Elouard2021}, the record is undone everywhere and the interference comes back. This paper deals with the first situation, and record loss is all that we prove.
+
+\section{Not at the moment of measurement}\label{sec:universal}
+Could some universal process destroy records during the measurement itself? The simplest linear model, $\rho\mapsto e^{-\Gamma t}\rho+(1-e^{-\Gamma t})\sigma\tr\rho$, gives $D=e^{-\Gamma t}$ for records that start out orthogonal. By Proposition~\ref{prop:tradeoff}, a record of age $t$ that can be read with error at most $\varepsilon<\tfrac12$ implies
+\begin{equation}
+\Gamma\le\frac{-\ln(1-2\varepsilon)}{t}.
+\label{eq:bound}
+\end{equation}
+One bit stored for ten years with $\varepsilon=10^{-2}$ already gives $\Gamma\lesssim6\times10^{-11}\,{\rm s}^{-1}$, whereas loss at the measurement would require $\Gamma\to\infty$. Nonlinear modifications of quantum mechanics would in general permit signaling~\cite{Gisin1990}, and nonunitary ones run into trouble with energy conservation or locality~\cite{Banks1984}. We leave quantum mechanics as it is and ask when it predicts record loss by itself.
+
+\section{A zero-one law}\label{sec:law}
+Let $\mathcal M_\tau$, $\tau\ge0$, contain the observables that remain accessible from time $\tau$ on. Anything that can be measured later could have been predicted and measured earlier, so $\mathcal M_{\tau'}\subset\mathcal M_\tau$ for $\tau'>\tau$. Refs.~\cite{Frohlich2019,Frohlich2021} start from the same observation and call strict inclusion the principle of diminishing potentialities. Define the tail
+\begin{equation}
+\mathcal M_\infty=\bigcap_{\tau\ge0}\mathcal M_\tau .
+\end{equation}
+
+\begin{theorem}\label{thm:law}
+For any normal states $\omega_1,\omega_2$ on $\mathcal M_0$,
+\begin{equation}
+\lim_{\tau\to\infty}D_\tau(\omega_1,\omega_2)=\tfrac12\bigl\|(\omega_1-\omega_2)|_{\mathcal M_\infty}\bigr\| .
+\label{eq:law}
+\end{equation}
+$D_\tau\to0$ for all pairs of branches if and only if $\mathcal M_\infty=\C$. If $\mathcal M_\infty\ne\C$, there are branches with $D_\tau=1$ for all $\tau$.
+\end{theorem}
+\begin{proof}
+Put $\psi=\omega_1-\omega_2$. The norms $\|\psi|_{\mathcal M_\tau}\|$ do not increase with $\tau$ and are never smaller than $\|\psi|_{\mathcal M_\infty}\|$. For a sequence $\tau_n\to\infty$ choose $A_n$ in the unit ball of $\mathcal M_{\tau_n}$ with $\psi(A_n)=\|\psi|_{\mathcal M_{\tau_n}}\|$; weak-$*$ compactness guarantees that such an $A_n$ exists. Let $A$ be a weak-$*$ cluster point of the $A_n$. Each $\mathcal M_{\tau_m}$ is weak-$*$ closed and contains all $A_n$ with $n\ge m$, so $A\in\mathcal M_\infty$ and $\|A\|\le1$. Because $\psi$ is normal, $\psi(A)=\lim_n\|\psi|_{\mathcal M_{\tau_n}}\|$, and Eq.~\eqref{eq:law} follows. If $\mathcal M_\infty=\C$, the right side vanishes since $\psi(1)=0$. Otherwise $\mathcal M_\infty$ contains a projection $P\ne0,1$, and normal states with $\omega_1(P)=1$ and $\omega_2(P)=0$ have $D_\tau=1$ for all $\tau$.
+\end{proof}
+
+When $\mathcal M_\tau=\alpha_\tau(\mathcal M_0)$ for a semigroup $\alpha$ of endomorphisms, the ``if and only if'' is Proposition~1.1 of Ref.~\cite{Arveson1997}. The states $\omega_1$ and $\omega_2$ are arbitrary, so the theorem applies to long sequences of measurements as well as to a single toss.
+
+\emph{The convergence holds for each pair of states, but no single rate holds for all of them.} Suppose time translation maps $\mathcal M_0$ isomorphically onto $\mathcal M_\tau$. Then it carries a pair with $D_0=1$ to a pair with $D_\tau=1$, and the supremum of $D_\tau$ over all pairs equals 1 at every $\tau$. A rate can only be stated for a class of states, as in Theorem~\ref{thm:rate}.
+
+The tail also sorts records into two kinds. We call a record \emph{permanent} if some projection in $\mathcal M_\infty$ holds it, and \emph{temporary} otherwise.
+
+\section{Free fields in de Sitter space}\label{sec:ds}
+\subsection{Setup}\label{sec:setup}
+The static patch of an inertial observer has the metric
+\begin{equation}
+\dd s^2=-f\,\dd t^2+\frac{\dd r^2}{f}+r^2\dd\Omega^2,\quad f=1-H^2r^2 ,
+\end{equation}
+with the observer at $r=0$. Let $u=t-r_*$ and $v=t+r_*$, where $r_*=H^{-1}\operatorname{artanh}(Hr)$. On the future cosmological horizon $v$ is infinite and $u$ is finite, and $\lambda=e^{Hu}/H$ is an affine parameter. The observer's light cone at proper time $\tau$ meets the horizon at $u=\tau$. We write $\mathcal A$ for the algebra of the field in the patch and $\mathcal A_\tau$ for the algebra of the field in the part of the patch with $u>\tau$. This part is what the observer can both influence and observe from $\tau$ on (Fig.~\ref{fig:patch}).
+
+\begin{figure}[t]
+\includegraphics[width=0.78\columnwidth]{patch-diagram.png}
+\caption{Conformal diagram of the static patch, with light rays at $45^\circ$. $\mathcal A_\tau$ belongs to the region above the observer's light cone at time $\tau$ and shrinks as $\tau$ grows. The difference between the branches leaves through the future horizon, and whatever has crossed below the light cone of $\tau$ is out of reach.}
+\label{fig:patch}
+\end{figure}
+
+The field is a free real scalar with effective mass $m>0$ (including any curvature coupling) in the Bunch--Davies state $\Omega$. Restricted to the patch, $\Omega$ is thermal at temperature $H/2\pi$ with respect to $t$~\cite{Gibbons1977,Kay1991}. The two outcomes prepare coherent states with classical profiles $\phi_1$ and $\phi_2$, and we assume that $\varphi=\phi_1-\phi_2$ has smooth initial data of compact support in the patch. Its limit on the horizon is $\varphi_h(u,\Omega)$, and $\dd A=\dd\Omega/H^2$ is the area element of the horizon.
+
+\subsection{The horizon field is complete}\label{sec:complete}
+Before replacing the patch algebra by the horizon field, we must check that nothing is left behind, including at low frequencies. For the cosmological patch this is known~\cite{Pinamonti2005,Dappiaggi2009}. The direct proof below is for the static patch and also identifies the part with $u>\tau$.
+
+\begin{lemma}\label{lem:complete}
+Let $m>0$, and let $\mathcal K$ be the completion of $C_0^\infty(\mathbb R\times S^2)$ in the norm
+\begin{equation}
+\|h\|^2=\int\!\dd A\int_{-\infty}^{\infty}\!\frac{\dd\omega}{2\pi}\,\omega\coth\frac{\pi\omega}H\,|\tilde h(\omega,\Omega)|^2 .
+\label{eq:norm}
+\end{equation}
+(a) The map from classical solutions to their horizon limits extends to a unitary map from the real one-particle space of $\Omega$ on the patch onto $\mathcal K$. (b) It maps the closed span of the solutions with sources in the region $u>\tau$ onto the closure $\mathcal K_\tau$ of $C_0^\infty((\tau,\infty)\times S^2)$. Hence the horizon field generates the whole patch algebra $\mathcal A$, and its part with $u>\tau$ generates exactly $\mathcal A_\tau$.
+\end{lemma}
+\begin{proof}
+\emph{Norms agree.} Expand $\psi=r\varphi$ in spherical harmonics. Each component obeys $\ddot\psi=-A_\ell\psi$ on $r_*>0$ with
+\begin{equation}
+A_\ell=-\partial_{r_*}^2+f\Bigl[\frac{\ell(\ell+1)}{r^2}+m^2-2H^2\Bigr],
+\label{eq:Al}
+\end{equation}
+where $f=\sech^2(Hr_*)$. Since $\Omega$ is thermal at $\beta=2\pi/H$, its symmetrized two-point function assigns to the data $(q,p)=(\psi,\dot\psi)$ at $t=0$ the norm
+\begin{equation}
+\tfrac12\bigl\langle q,A^{\frac12}\coth(\tfrac\beta2A^{\frac12})q\bigr\rangle+\tfrac12\bigl\langle p,A^{-\frac12}\coth(\tfrac\beta2A^{\frac12})p\bigr\rangle .
+\label{eq:patchnorm}
+\end{equation}
+In terms of $\varphi=q/r$ the energy form is
+\begin{align}
+\langle q,Aq\rangle&=\int\!\dd r\,\dd\Omega\,\bigl[fr^2(\partial_r\varphi)^2+|\nabla_{\!\Omega}\varphi|^2+m^2r^2\varphi^2\bigr]\nonumber\\
+&\ge m^2\langle q,fq\rangle ,
+\label{eq:positive}
+\end{align}
+so $A_\ell$ has no zero mode. Apart from the centrifugal term at $r_*\to0$, its potential decays as $e^{-2Hr_*}$. The spectrum is therefore purely absolutely continuous, with one generalized eigenfunction for each $k>0$ that tends to $\sqrt{2/\pi}\sin(kr_*+\delta_\ell(k))$. Let $\hat q(k)$ and $\hat p(k)$ be the expansion coefficients. As $t\to\infty$ at fixed $u$ only the outgoing part survives,
+\begin{equation}
+\psi_h(u)=\int_0^\infty\!\frac{\dd k}{\sqrt{2\pi}}\Bigl[\frac{\hat p}{k}\cos(ku-\delta_\ell)-\hat q\sin(ku-\delta_\ell)\Bigr],
+\end{equation}
+so $|\tilde\psi_h(\pm k)|^2=\tfrac\pi2(\hat q^2+\hat p^2/k^2)$. With $\varphi_h=H\psi_h$, Eq.~\eqref{eq:norm} becomes Eq.~\eqref{eq:patchnorm}.
+
+\emph{The map is onto.} Every $h\in\mathcal K$ determines coefficients $\hat q,\hat p$ of finite norm. We have to show that the coefficients of smooth data with compact support are dense among them. Such data are the functions $q=r\varphi$ and $p=r\dot\varphi$ with $\varphi,\dot\varphi$ smooth and compactly supported in the open ball $r<1/H$, center included; we call this space $\mathcal D$. Three facts are needed.
+
+(i) \emph{Every $p\in\mathcal D$ has finite norm.} Since $k^{-1}\coth(\beta k/2)\le C(1+k^{-2})$, the norm of $(0,p)$ is bounded by $\|p\|^2+\langle p,A^{-1}p\rangle$, and Eq.~\eqref{eq:positive} gives $\langle p,A^{-1}p\rangle\le m^{-2}\|f^{-1/2}p\|^2$. For $m=0$ the constant solution violates Eq.~\eqref{eq:positive} and this bound is lost. This is where $m>0$ enters.
+
+(ii) \emph{$A$ is essentially self-adjoint on $\mathcal D$.} The function $\chi=\sqrt f\,\varphi$ lives on the space with metric $\dd r_*^2+H^{-2}\sinh^2(Hr_*)\,\dd\Omega^2$, which is hyperbolic space, and there $A$ acts as $-\nabla^2-H^2+f(m^2-2H^2)$. Hyperbolic space is complete, so $-\nabla^2$ is essentially self-adjoint on smooth functions of compact support~\cite{Chernoff1973}, and the remaining terms are bounded. Consequently $(1+A)\mathcal D$ is dense in $L^2$.
+
+(iii) \emph{$A$ maps $\mathcal D$ into itself}, because it is a differential operator with smooth coefficients when it acts on $\varphi$.
+
+For $q$, density follows from (ii). The norm is bounded by the form norm of $1+A$, and $\mathcal D$ is a core for that form. For $p$, suppose that $\hat g$ has finite norm and is orthogonal to $\hat p$ for all $p\in\mathcal D$. In terms of $\hat\zeta=k^{-1}\coth(\beta k/2)\,\hat g$ this means
+\begin{equation}
+\int_0^\infty\!\dd k\,k\tanh\frac{\beta k}2\,\hat\zeta^2<\infty,\qquad\int_0^\infty\!\dd k\,\hat\zeta\,\hat p=0 .
+\label{eq:ortho}
+\end{equation}
+By (iii) we may insert $p=Aq$ with $q\in\mathcal D$, for which $\hat p=k^2\hat q$. Define $\hat w=k^2\hat\zeta/(1+k^2)$. The first condition in Eq.~\eqref{eq:ortho} makes $\hat w$ square integrable, because $k^4/(1+k^2)^2\le Ck\tanh(\beta k/2)$ for all $k>0$. The second becomes
+\begin{equation}
+0=\int_0^\infty\!\dd k\,\hat w\,(1+k^2)\,\hat q=\bigl\langle w,(1+A)q\bigr\rangle\quad\text{for all }q\in\mathcal D ,
+\end{equation}
+where $w\in L^2$ is the function with coefficients $\hat w$. By (ii) the vectors $(1+A)q$ are dense in $L^2$, so $w=0$. Then $\hat w(k)=0$ for almost every $k$, and since $k^2/(1+k^2)$ is positive for $k>0$, also $\hat\zeta=0$ and $\hat g=0$. Working with $\hat w$ in place of $\hat\zeta$ avoids any question about the behavior of $\hat\zeta$ at $k\to0$, where it need not be square integrable.
+
+\emph{Localization.} A source supported in $u>\tau$ reaches the future horizon only through its retarded solution, which vanishes for $u<\tau$. Its horizon data thus lie in $\mathcal K_\tau$. Conversely, let $h\in C_0^\infty((\tau,\infty)\times S^2)$ contain finitely many multipoles; such $h$ are dense in $\mathcal K_\tau$. At a late time $T$ prescribe the outgoing data $\psi=h(T-r_*)/H$, $\dot\psi=h'(T-r_*)/H$. They have compact support in the region $u>\tau$, and free propagation would turn them into the horizon data $h$ exactly. The true solution differs from this by the solution with source $-V_\ell\psi$, where $V_\ell$ is the potential in Eq.~\eqref{eq:Al} and $|V_\ell|\le Ce^{-2Hr_*}$ on the support. By (i) the norm \eqref{eq:patchnorm} of data $(0,p)$ is at most a constant times $\|f^{-1/2}p\|+\|p\|$, so the difference is bounded by $C'\int_T^\infty\dd t\,e^{-Ht}\to0$. Hence $h$ is a limit of horizon data of solutions with sources in $u>\tau$.
+
+Weyl operators depend strongly continuously on the one-particle vector, so equal closed subspaces generate equal von Neumann algebras~\cite{Araki1964}.
+\end{proof}
+
+\subsection{Entropy as horizon flux}
+Coherent states are generated by unitaries that act as automorphisms of $\mathcal A_\tau$. The relative entropy of $\omega_1$ and $\omega_2$ on $\mathcal A_\tau$ therefore equals that of the coherent state with profile $\varphi$ relative to $\Omega$~\cite{Casini2019,Longo2019}. For free fields the vacuum modular Hamiltonian of a horizon region above a cut is local on each generator~\cite{Wall2012,Casini2017}. At $\lambda_0=0$ it is $2\pi/H$ times the static Killing energy, and the other constant cuts follow because the vacuum correlations on the horizon are invariant under translations of $\lambda$. For the cut $\lambda_0=e^{H\tau}/H$,
+\begin{equation}
+S(\tau)=2\pi\int\!\dd A\int_{\lambda_0}^{\infty}\!\dd\lambda\,(\lambda-\lambda_0)(\partial_\lambda\varphi_h)^2 ,
+\label{eq:affine}
+\end{equation}
+or, in terms of $u$,
+\begin{equation}
+S(\tau)=\frac{2\pi}{H}\int\!\dd A\int_\tau^\infty\!\dd u\,\bigl[1-e^{-H(u-\tau)}\bigr](\partial_u\varphi_h)^2 .
+\label{eq:flux}
+\end{equation}
+In words, $S(\tau)$ is the inverse horizon temperature times the Killing energy that has yet to cross the horizon, with a discount for what crosses soon after $\tau$. It tends to $2\pi E/H$ as $\tau\to-\infty$, where $E$ is the Killing energy of $\varphi$.
+
+\subsection{All records are lost}\label{sec:lost}
+We need to know how fast $\varphi$ falls off at late times all the way out to the horizon. The required result is due to Vasy~\cite{Vasy2010} (Theorem~6.1 in the numbering of the preprint, arXiv:0706.3669).
+
+\begin{vasy}
+Let $X$ be an $n$-dimensional asymptotically de Sitter-like space on which every null geodesic runs from the past to the future conformal boundary, let $x$ be a boundary defining function, and let $s_\pm=\tfrac{n-1}2\pm\sqrt{\tfrac{(n-1)^2}4-m^2}$ with $m$ in units of the asymptotic Hubble rate. Every solution $\varphi$ of the Klein--Gordon equation with smooth Cauchy data has the form
+\begin{equation}
+\varphi=x^{s_+}v_++x^{s_-}v_- ,
+\label{eq:vasy}
+\end{equation}
+with $v_\pm$ smooth up to and including the conformal boundary, provided that $s_+-s_-$ is not an integer. If it is an integer, the same holds with $v_-$ smooth up to an additional term $x^{s_+-s_-}\log x$ times a smooth function.
+\end{vasy}
+
+Hintz and Xie~\cite{Hintz2021} state this expansion for exact de Sitter space [their Eqs.~(12) and (16)], referring to Vasy's work for the proof, and read off the quasinormal frequencies $-iH(\lambda_\pm+n)$, $n=0,1,2,\dots$, with
+\begin{equation}
+\lambda_\pm=\tfrac32\pm\sqrt{\tfrac94-m^2/H^2} .
+\end{equation}
+Exact de Sitter space satisfies the hypotheses, $s_\pm=\lambda_\pm$, and our data extend by zero to smooth data on a global Cauchy surface.
+
+The expansion covers the horizon. In flat slicing, $\dd s^2=(-\dd\eta^2+\dd\mathbf x^2)/(H\eta)^2$ with $\eta<0$, take $x=-H\eta$. The observer sits at $\mathbf x=0$, the horizon is the cone $|\mathbf x|=-\eta$, and on it $-H\eta=\tfrac12e^{-Hu}$. The horizon thus runs into the boundary point $\eta=0$, $\mathbf x=0$ where the worldline ends, and near this point $v_\pm$ are smooth in $(\eta,\mathbf x)$. Setting $\mathbf x=-\eta\,\mathbf n$ in Eq.~\eqref{eq:vasy} and Taylor expanding gives
+\begin{align}
+\varphi_h(u,\Omega)&=b\,e^{-\lambda_-Hu}+b'e^{-\lambda_+Hu}\nonumber\\
+&\quad+O\bigl(e^{-(\lambda_-+1)Hu}\bigr)+O\bigl(e^{-(\lambda_++1)Hu}\bigr)
+\label{eq:horizonexp}
+\end{align}
+as $u\to\infty$, with constants $b=2^{-\lambda_-}v_-(0,\mathbf 0)$ and $b'=2^{-\lambda_+}v_+(0,\mathbf 0)$. Because $v_\pm$ are smooth, the expansion may be differentiated in $u$ any number of times. When $\lambda_+-\lambda_-$ is an integer, the terms from $\lambda_+$ on carry an extra factor of $u$.
+
+\begin{theorem}\label{thm:ds}
+(a) $\bigcap_\tau\mathcal A_\tau=\C$ for $m>0$. Hence any two normal states of the patch, coherent or not, satisfy $D_\tau\to0$.
+(b) Let $\Delta=\operatorname{Re}\lambda_-$. For the coherent states above and every $\epsilon>0$ there is a constant $C_\epsilon$ such that for $\tau\ge0$
+\begin{equation}
+D_\tau\le\sqrt{S(\tau)/2}\le C_\epsilon\,e^{-(\Delta-\epsilon)H\tau}.
+\label{eq:main}
+\end{equation}
+\end{theorem}
+\begin{proof}
+(a) Let $X$ lie in every $\mathcal A_\tau$. By Lemma~\ref{lem:complete}, $X$ belongs to the algebra of the horizon field on $u>\tau$ for every $\tau$. Horizon fields smeared over disjoint sets of $u$ commute, so $X$ commutes with the horizon field on $u<\tau$ for every $\tau$. It therefore commutes with the field smeared with any $h\in C_0^\infty(\mathbb R\times S^2)$ and, by Lemma~\ref{lem:complete}(a), with all of $\mathcal A$. The symplectic form $\int\dd A\,\dd u\,h\,\partial_ug$ is nondegenerate on $\mathcal K$, so $\mathcal A$ is a factor~\cite{Araki1964} and $X\in\C$. Theorem~\ref{thm:law} completes the argument.
+
+(b) By Eq.~\eqref{eq:horizonexp} and its $u$-derivative, $|\partial_u\varphi_h|\le C'(1+u)e^{-\Delta Hu}$ for $u\ge0$; the factor $1+u$ is needed only at $m=3H/2$, and on any bounded interval of $u$ the bound holds because $\varphi_h$ is smooth. Insert this in Eq.~\eqref{eq:flux} and use Pinsker's inequality $D\le\sqrt{S/2}$~\cite{Hiai1981}.
+\end{proof}
+
+Time translation is the modular flow of $\Omega$ on $\mathcal A$. It maps $\mathcal A_0$ onto $\mathcal A_\tau$, and the $\mathcal A_\tau$ with $\tau\to-\infty$ generate $\mathcal A$. In this language Theorem~\ref{thm:ds}(a) says that the static patch is a quantum K-system~\cite{Narnhofer1989,Narnhofer1990,Ouseph2024}.
+
+\subsection{Comparison with flat space}\label{sec:flat}
+For an inertial observer in Minkowski space, the region accessible from $\tau$ on is the interior $V_\tau$ of the future light cone. Table~\ref{tab:tails} compares the tails. For a \emph{massless} field the tail is trivial. By Huygens' principle, fields in $V_\tau$ commute with fields in the past light cone of the same point. These past cones exhaust Minkowski space as $\tau\to\infty$, and the vacuum representation is irreducible. For a \emph{massive} field the algebra of every $V_\tau$ already contains all observables~\cite{Sadowski1971,Buchholz2014}, so the tail is everything and orthogonal branches keep $D_\tau=1$ forever. In flat space a massive wave never outruns the observer. In de Sitter space the expansion carries it across the horizon.
+
+\begin{table}[b]
+\caption{Tail algebra of a free field for an inertial observer.}
+\label{tab:tails}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+Field & Minkowski space & de Sitter space\\ \hline
+Massless, conformal & trivial & trivial\\
+Massive & all observables & trivial
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{The decay rate is exact}\label{sec:rate}
+Theorem~\ref{thm:ds}(b) is an upper bound on $D_\tau$. For real $\lambda_-$ the bound gives the true rate.
+
+\begin{theorem}\label{thm:rate}
+Let $0<m<3H/2$, so that $\Delta=\lambda_-=\tfrac32-\sqrt{\tfrac94-m^2/H^2}$ is real, and let $b$ be the amplitude of the lowest quasinormal mode on the horizon, Eq.~\eqref{eq:horizonexp}, so that
+\begin{equation}
+\varphi_h(u,\Omega)=b\,e^{-\Delta Hu}+\rho(u,\Omega).
+\label{eq:leading}
+\end{equation}
+If $b\ne0$, there are constants $0<c\le C$ such that the pair of coherent states of Sec.~\ref{sec:setup} obeys
+\begin{equation}
+c\,e^{-\Delta H\tau}\le D_\tau\le C\,e^{-\Delta H\tau}\qquad(\tau\ge0).
+\label{eq:exactrate}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\emph{Step 1: remainder.} Here $\lambda_+=3-\Delta$. Fix $\epsilon$ with $0<\epsilon<\min(1,3-2\Delta)$. By Eq.~\eqref{eq:horizonexp} and its $u$-derivative there is a constant $C_1$ with $|\rho|+|\partial_u\rho|/H\le C_1e^{-(\Delta+\epsilon)Hu}$ for $u\ge0$. The possible extra factor of $u$ at order $e^{-(3-\Delta)Hu}$ is absorbed because $\epsilon<3-2\Delta$.
+
+\emph{Step 2: lower bound.} Fix a real $g\in C_0^\infty((0,\infty))$ with $g\ge0$ and $g\ne0$, and measure the smeared horizon field
+\begin{equation}
+J_\tau=\int\!\dd A\int\!\dd u\,g(u-\tau)\,\partial_u\phi_h(u,\Omega).
+\end{equation}
+Its support lies in $u>\tau$, so by Lemma~\ref{lem:complete}(b) it is an observable of $\mathcal A_\tau$. Coherent states differ from $\Omega$ only by a displacement, so $J_\tau$ has a Gaussian distribution with the same variance $\sigma^2$ in both branches. This variance does not depend on $\tau$, since $\Omega$ is invariant under shifts of $u$:
+\begin{equation}
+\sigma^2=\frac{4\pi}{H^2}\int_{-\infty}^\infty\!\frac{\dd\omega}{2\pi}\,\frac\omega4\coth\frac{\pi\omega}H\,|\tilde g(\omega)|^2 .
+\end{equation}
+It is finite and positive. The means differ by
+\begin{align}
+\mu_\tau&=\int\!\dd A\int\!\dd u\,g(u-\tau)\,\partial_u\varphi_h\nonumber\\
+&=-\frac{4\pi\Delta b}{H}\,G\,e^{-\Delta H\tau}+O\bigl(e^{-(\Delta+\epsilon)H\tau}\bigr),
+\end{align}
+with $G=\int_0^\infty\dd x\,g(x)e^{-\Delta Hx}>0$. Two Gaussian distributions of width $\sigma$ whose means are $\delta$ standard deviations apart have total variation distance $\erf(\delta/2\sqrt2)$. The best measurement does at least as well as this one, so
+\begin{equation}
+D_\tau\ge\erf\!\left(\frac{|\mu_\tau|}{2\sqrt2\,\sigma}\right).
+\label{eq:single}
+\end{equation}
+As $\tau\to\infty$, $|\mu_\tau|e^{\Delta H\tau}$ tends to a positive limit, and $\erf x/x\to2/\sqrt\pi$ as $x\to0$. There are thus $\tau_1$ and $c_1>0$ with $D_\tau\ge c_1e^{-\Delta H\tau}$ for $\tau\ge\tau_1$. For $0\le\tau<\tau_1$ we have $D_\tau\ge D_{\tau_1}>0$ because $D_\tau$ does not increase. Together these give $c$.
+
+\emph{Step 3: upper bound.} By step 1, $|\partial_u\varphi_h|\le C_2e^{-\Delta Hu}$ for $u\ge0$, now with no loss in the exponent. Equation~\eqref{eq:flux} gives $S(\tau)\le(4\pi^2C_2^2/\Delta H^4)\,e^{-2\Delta H\tau}$, and Pinsker's inequality gives $C$.
+\end{proof}
+
+The condition $b\ne0$ holds generically but not always. At $m^2=2H^2$ the field is conformal, and by Huygens' principle data of compact support leave the light cone completely, in every multipole. Then $b=0$, and $D_\tau$ vanishes after a finite time.
+
+\emph{Best constants.} Step 2 can be improved by choosing the best smearing function, and step 3 by replacing Pinsker's inequality with an overlap of state vectors. Above the cut, the horizon vacuum is thermal at temperature $1/2\pi$ with respect to $s=\ln(e^{H(u-\tau)}-1)$~\cite{Unruh1976,Wall2012}. Let $\tilde\Phi_\tau(\omega,\Omega)$ be the Fourier transform of $\varphi_h$ with respect to $s$, and define
+\begin{equation}
+\delta_\tau^2=\frac2\pi\int\!\dd A\int_{-\infty}^\infty\!\dd\omega\;\omega\tanh(\pi\omega)\,|\tilde\Phi_\tau|^2 .
+\label{eq:delta}
+\end{equation}
+The Appendix shows that
+\begin{equation}
+\erf\!\left(\frac{\delta_\tau}{2\sqrt2}\right)\le D_\tau\le\sqrt{1-e^{-\delta_\tau^2/4}}
+\label{eq:twosided}
+\end{equation}
+for any pair of coherent states and any $m>0$. The number $\delta_\tau$ is the largest signal-to-noise ratio that any smearing of the horizon field beyond the cut can reach, and $e^{-\delta_\tau^2/8}$ is the largest overlap of two state vectors that reproduce the two branches there. The optimization behind the upper bound is that of Refs.~\cite{Danielson2025,Danielson2026}; the Appendix says which steps are theirs. The upper bound is never weaker than Pinsker's, since $\delta_\tau^2\le2S$. For small $\delta_\tau$ the two sides are $\delta_\tau/\sqrt{2\pi}$ and $\delta_\tau/2$, a ratio of $\sqrt{\pi/2}\simeq1.25$. The leading mode can be evaluated in closed form,
+\begin{equation}
+\lim_{\tau\to\infty}e^{\Delta H\tau}\delta_\tau=\sqrt{\frac{8\pi}{\Delta}}\,\frac{\Gamma(\Delta+\frac12)}{\Gamma(\Delta)}\,\frac{|b|}{H}\equiv\kappa ,
+\label{eq:kappa}
+\end{equation}
+so $e^{\Delta H\tau}D_\tau$ ends up between $\kappa/\sqrt{2\pi}$ and $\kappa/2$. The corresponding entropy is
+\begin{equation}
+S(\tau)\simeq\frac{4\pi^2b^2}{H^2}\,\frac{\Delta}{2\Delta+1}\,e^{-2\Delta H\tau}.
+\label{eq:exact}
+\end{equation}
+
+For $m>3H/2$ the exponents $\lambda_\pm$ are complex conjugates with real part $\tfrac32$, and the leading profile is an oscillating function of $\tau$ times $e^{-3H\tau/2}$. If its amplitude is nonzero, $\delta_\tau e^{3H\tau/2}$ approaches a continuous, periodic function of $\tau$ that never vanishes. $D_\tau$ is then again bounded above and below by multiples of $e^{-3H\tau/2}$, which is the rate at which comoving particles dilute.
+
+\subsection{Electromagnetic field}\label{sec:maxwell}
+Most records in the real world are electromagnetic. Let $\mathcal A^{\rm em}_\tau$ be the algebra of the source-free field strength $F_{ab}$ in the region $u>\tau$, in the Bunch--Davies state~\cite{Allen1986}.
+
+\begin{proposition}\label{prop:maxwell}
+$\bigcap_\tau\mathcal A^{\rm em}_\tau=\C$, so $D_\tau\to0$ for any two normal states of the free electromagnetic field in the patch. For coherent states
+\begin{equation}
+S(\tau)=\frac{2\pi}{H}\int\!\dd A\int_\tau^\infty\!\dd u\,\bigl[1-e^{-H(u-\tau)}\bigr]F_{uB}F_u{}^B ,
+\label{eq:maxwell}
+\end{equation}
+with $B$ running over the horizon sphere, and if the difference of the fields has compact support initially, $D_\tau=0$ after a finite time.
+\end{proposition}
+\begin{proof}
+For each $\ell\ge1$ the radial components $r^2F_{tr}$ and $r^2{}^*\!F_{tr}$, projected on spherical harmonics and divided by $\sqrt{\ell(\ell+1)}$, give two canonically normalized master fields. They are local in $t$ and $r$, determine $F_{ab}$, and obey
+\begin{equation}
+\ddot\psi=\psi''-\frac{H^2\ell(\ell+1)}{\sinh^2(Hr_*)}\,\psi .
+\end{equation}
+This is the equation of motion with the operator \eqref{eq:Al} at $m^2=2H^2$. There is no $\ell=0$ part, which would be a charge. The one-particle space therefore consists of two copies of that of the conformal scalar with $\ell\ge1$, thermal at the same temperature, and the regions $u>\tau$ are spherically symmetric. Lemma~\ref{lem:complete} and the proof of Theorem~\ref{thm:ds}(a) apply mode by mode, and the horizon energy flux $(\partial_u\varphi_h)^2$ becomes $F_{uB}F_u{}^B$. Compactly supported data leave every light cone in finite time because Maxwell's equations are conformally invariant and obey Huygens' principle in flat space.
+\end{proof}
+
+This covers the free field only. A charged memory would bring in Coulomb fields and soft photons, which we do not treat. Section~\ref{sec:dipole} considers a neutral memory with a magnetic moment.
+
+\subsection{Numerical check}
+We solved the $\ell=0$ equation from rest with $\psi(0,r_*)=\exp[-1/(1-y^2)]$, $y=(Hr_*-1)/0.8$, $|y|<1$ (units $H=1$), using a second-order leapfrog scheme with step $0.005$. The total flux reproduces $2\pi E/H$ to $0.04\%$ for all five masses in Fig.~\ref{fig:merging}. To test Lemma~\ref{lem:complete}, we computed the norms \eqref{eq:norm} and \eqref{eq:patchnorm} of this pulse. They agree to $0.2\%$ for $m^2=0.5H^2$ and to $0.03\%$ or better for $H^2$ and $4H^2$. Table~\ref{tab:rates} compares the decay of $S$ with the prediction and lists the two-sided bounds. For the three masses below $3H/2$ the computed $\delta_\tau$ agrees with Eq.~\eqref{eq:kappa} to $0.01\%$ at $H\tau=8$. At $m^2=2H^2$, $S$ vanishes once the pulse has passed, at $H\tau\simeq1.8$. The $\ell=1$ and $\ell=2$ waves at this mass are also Maxwell modes; for them $S(\tau)$ at $H\tau=2$ is below $10^{-10}$ of its initial value.
+
+\begin{table}[t]
+\caption{Decay rate of $S(\tau)$ in units of $H$ against the predicted $2\Delta$, and the bounds \eqref{eq:twosided} on $D_\tau$ at $H\tau=8$. The fitted rate is the median over 12 windows that start at $H\tau=4$ to 7 and are 5 to 7 long; brackets give the full range. For $m^2=4H^2$ we fitted $e^{-k\tau}(1+p\cos2\nu\tau+q\sin2\nu\tau)$ with $\nu^2=m^2-\tfrac94H^2$.}
+\label{tab:rates}
+\begin{ruledtabular}
+\begin{tabular}{cccc}
+$m^2/H^2$ & Fitted rate & $2\Delta$ & $D_\tau$ at $H\tau=8$\\ \hline
+0.50 & 0.3542 [0.3540, 0.3542] & 0.3542 & 0.0116--0.0145\\
+1.00 & 0.7639 [0.7634, 0.7639] & 0.7639 & 0.0048--0.0060\\
+1.75 & 1.5852 [1.5805, 1.5857] & 1.5858 & $(1.8$--$2.2)\times10^{-4}$\\
+4.00 & 3.0000 [3.0000, 3.0004] & 3.0000 & $(5.2$--$6.6)\times10^{-6}$
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{figure*}[t]
+\includegraphics[width=0.92\textwidth]{merging.png}
+\caption{Two outcome branches carried by a free field become indistinguishable to an observer in de Sitter space. (a) Relative entropy between the branches for observations made after proper time $\tau$, for five field masses. Thin gray lines have the predicted slope $-2\Delta H$ and are matched at $H\tau=5$. (b) The distinguishability lies in the shaded band between the two bounds of Eq.~\eqref{eq:twosided}; the line marks the upper bound. All curves are for the single pulse described in the text, and the calculation is deterministic.}
+\label{fig:merging}
+\end{figure*}
+
+\section{Including the observer's memory}\label{sec:memory}
+So far we have looked at the field alone. An observer who remembers the outcome holds a record outside $\mathcal A_\tau$, and by Proposition~\ref{prop:tradeoff} that record survives for as long as the memory works. We now count the memory among the accessible observables.
+
+\subsection{An exactly solvable memory}\label{sec:osc}
+Take as memory an oscillator $Q$ of mass $\mu$ at $r=0$, coupled to a conformally coupled massless field ($m^2=2H^2$) through $gQ\phi$. After frequency renormalization the pointlike model is the oscillator detector of Ref.~\cite{Lin2006}, with
+\begin{equation}
+\ddot Q+2\gamma\dot Q+\omega_r^2Q=\frac g\mu\,\phi_{\rm in},\qquad\gamma=\frac{g^2}{8\pi\mu}.
+\label{eq:osc}
+\end{equation}
+In terms of $\psi=r\phi$ and $r_*$ the $\ell=0$ problem in the patch is the same as in flat space, and the higher multipoles do not couple. For $\ell=0$ write $\psi=\psi_{\rm in}(v)+\psi_{\rm out}(u)$. At $r=0$ the source condition is $\psi_{\rm in}+\psi_{\rm out}=gQ/4\pi$, and $\phi_{\rm in}=2\partial_v\psi_{\rm in}$. Eliminating $\psi_{\rm in}$ from Eq.~\eqref{eq:osc} gives the same oscillator with the sign of the damping reversed, driven by the outgoing wave:
+\begin{equation}
+\ddot Q-2\gamma\dot Q+\omega_r^2Q=-\frac{2g}\mu\,\partial_u\psi_{\rm out}.
+\label{eq:reversed}
+\end{equation}
+For time dependence $e^{-i\omega t}$ the two equations together give
+\begin{equation}
+\psi_{\rm out}=-\frac{\omega_r^2-\omega^2+2i\gamma\omega}{\omega_r^2-\omega^2-2i\gamma\omega}\,\psi_{\rm in}.
+\label{eq:phase}
+\end{equation}
+We work in the stationary state of the coupled system, in which $\psi_{\rm in}$ is thermal at temperature $H/2\pi$. The factor in Eq.~\eqref{eq:phase} has modulus 1 for real $\omega$, so $\psi_{\rm out}$ is thermal at the same temperature.
+
+\emph{The memory algebra.} In this pointlike model $\langle Q^2\rangle$ is finite, but the variance of the momentum $\mu\dot Q$ at a sharp time diverges logarithmically. The pair $(Q,\mu\dot Q)$ at one instant therefore does not define ``the memory at time $\tau$''. We use the smeared operators $Q[f]=\int\dd t\,f(t)Q(t)$ with real $f\in C_0^\infty((\tau,\infty))$. The momentum enters through its smeared version, $-\mu Q[f']$. Let $\mathcal M_\tau$ be the von Neumann algebra generated by all $e^{iQ[f]}$ of this kind and by the field operators smeared with test functions supported in $u>\tau$. It also contains $e^{iaQ(\tau)}$ for real $a$, because $Q(\tau)$ has finite variance and is the limit of $Q[f]$ as $f$ approaches a delta function at $\tau$ from above.
+
+\begin{lemma}\label{lem:memory}
+$\mathcal M_\tau$ is the von Neumann algebra generated by the outgoing field with $u>\tau$, that is, by $\partial_u\psi_{\rm out}$ for $\ell=0$ and by the horizon field for $\ell\ge1$, both smeared over $u>\tau$.
+\end{lemma}
+\begin{proof}
+For $\ell\ge1$ the field is free, and the claim is Lemma~\ref{lem:complete}(b) at $m^2=2H^2$. Let $\ell=0$. Smear Eq.~\eqref{eq:reversed} with a real function $F\in C_0^\infty((\tau,\infty))$ and integrate by parts:
+\begin{equation}
+Q[f]=-\frac{2g}\mu\int\!\dd u\,F\,\partial_u\psi_{\rm out},\quad f=F''+2\gamma F'+\omega_r^2F .
+\label{eq:QF}
+\end{equation}
+
+\emph{The outgoing field belongs to $\mathcal M_\tau$.} For given $F$ the function $f$ again lies in $C_0^\infty((\tau,\infty))$, so the left side of Eq.~\eqref{eq:QF} is one of the generators of $\mathcal M_\tau$.
+
+\emph{$\mathcal M_\tau$ contains nothing else.} Given $f\in C_0^\infty((\tau,\infty))$, let $F$ be the solution of $F''+2\gamma F'+\omega_r^2F=f$ that vanishes before the support of $f$. It is smooth, supported in $u>\tau$, and decays exponentially. Cutting it off smoothly at late times $T$ changes $f$ only by a smooth function near $T$ of size $O(e^{-cT})$ with some $c>0$. The corresponding change of $Q[f]$ tends to zero in the one-particle norm, so Eq.~\eqref{eq:QF} holds for this $F$ as well, and $Q[f]$ is a function of the outgoing field with $u>\tau$. At a point with $u>\tau$ the field is
+\begin{equation}
+\psi(t,r_*)=\frac g{4\pi}\,Q(v)-\int_u^v\!\dd u'\,\partial_{u'}\psi_{\rm out}(u'),
+\end{equation}
+and $v\ge u>\tau$. After smearing, both terms are functions of the outgoing field beyond $\tau$. Equal closed subspaces of the one-particle space generate equal algebras, as in Lemma~\ref{lem:complete}.
+\end{proof}
+
+By Eq.~\eqref{eq:QF} the memory alone, watched from $\tau$ on, already carries all the information in the outgoing $\ell=0$ wave. Two results follow. First, the outgoing field has the same state as a free horizon field, so the proof of Theorem~\ref{thm:ds}(a) applies unchanged and \emph{the tail of the combined algebra of memory and field is trivial}. Second, Eq.~\eqref{eq:flux} holds with the memory included. The outcomes prepare displacements of the memory out of the stationary state. Let $Q_c(\tau)$ be the difference of the means, with $Q_c=q_0$ and $\dot Q_c=v_0$ just after the record is made. This difference radiates $\varphi=gQ_c(u)/4\pi r$, which reaches the horizon as $gHQ_c(u)/4\pi$, and
+\begin{align}
+S(\tau)&=\frac{4\pi\gamma\mu}{H}\int_\tau^\infty\!\dd u\,\bigl[1-e^{-H(u-\tau)}\bigr]\dot Q_c(u)^2\nonumber\\
+&=2\pi\gamma\mu\,e^{-2\gamma\tau}\bigl\{|A|^2K(2\gamma)\nonumber\\
+&\qquad+\operatorname{Re}\bigl[A^2e^{2i\Omega\tau}K(2\gamma-2i\Omega)\bigr]\bigr\},
+\label{eq:memory}
+\end{align}
+where $\Omega=\sqrt{\omega_r^2-\gamma^2}$, $K(z)=1/[z(z+H)]$, and $A=(i\Omega-\gamma)[q_0-i(v_0+\gamma q_0)/\Omega]$. The second form assumes an underdamped memory, $\gamma<\omega_r$, for which the branches become indistinguishable at the rate $D_\tau\sim e^{-\gamma\tau}$. For $\gamma>\omega_r$, $S$ decays more slowly, at the rate $2[\gamma-(\gamma^2-\omega_r^2)^{1/2}]$. The two-sided bound \eqref{eq:twosided} also holds, with $\int\dd A\,\varphi_h^2$ replaced by $2\gamma\mu\,Q_c^2$.
+
+\emph{No horizon is needed.} Let $H\to0$ in Eq.~\eqref{eq:memory} with the memory fixed. The result is finite:
+\begin{equation}
+S(\tau)=4\pi\gamma\mu\int_\tau^\infty\!\dd u\,(u-\tau)\,\dot Q_c(u)^2 .
+\label{eq:flatmemory}
+\end{equation}
+This is the relative entropy in the flat-space vacuum, with the observer's light cone in place of the horizon. It is given by the second form of Eq.~\eqref{eq:memory} with $K(z)=1/z^2$, and it decays at the same rate [dotted line in Fig.~\ref{fig:memory}(a)]. Neither Eq.~\eqref{eq:phase} nor Eq.~\eqref{eq:QF} contains $H$, so the tail is trivial in flat space as well. Without the horizon the entropy is larger, by a factor of 6 for $\omega_r=2H$ and $\gamma=0.1H$, while the distinguishability is about the same: the bounds \eqref{eq:twosided} at $H\tau=10$ are $0.28$ and $0.35$ in both cases. The memory forgets because it radiates into a massless field, whether or not there is a horizon. Figure~\ref{fig:timeline} shows the bounds for the de Sitter case as a timeline.
+
+We tested Eqs.~\eqref{eq:memory} and \eqref{eq:flatmemory} by integrating the coupled wave and oscillator equations with a smooth coupling of radius $\varepsilon$ and reading off the flux [Fig.~\ref{fig:memory}(a)]. Displacing $Q$ without its field produces a kick, $v_0=-2\gamma q_0$ in the pointlike limit. At $H\varepsilon=0.02$ simulation and formula agree within $0.3\%$ for $(\omega_r,\gamma)=(2,0.1)H$ at all times compared ($0.5\le H\tau\le10$), with and without the horizon. For $(1,0.3)H$ they agree within $0.8\%$ up to $H\tau=5$ and $2.5\%$ at $H\tau=10$. The deviations shrink roughly in proportion to $\varepsilon$.
+
+A second check uses the fact that the memory by itself cannot be more informative than memory and field together. We computed its relative entropy from the exact equilibrium covariances of $Q$ and $\mu\dot Q$ at one instant. This is the only place where we need a cutoff on the momentum variance, and we set it at $10^4H$. The result was between $0.08$ and $0.74$ of $S(\tau)$ for five parameter sets, and the ratio at $\tau=0$ approached $1$ for weak coupling and high temperature ($0.999$ at $\omega_r=0.3H$, $\gamma=10^{-4}H$).
+
+\begin{figure*}[t]
+\includegraphics[width=0.98\textwidth]{memory.png}
+\caption{Record loss with the observer's memory included. (a) Relative entropy between branches on the combined algebra of memory and field, for an oscillator memory with $\mu=H$ and $q_0=1/H$; time in units of $1/H$. Solid and dotted: $(\omega_r,\gamma)=(2,0.1)H$ in de Sitter space, Eq.~\eqref{eq:memory}, and in the flat-space vacuum, Eq.~\eqref{eq:flatmemory}. Dashed: $(1,0.3)H$ in de Sitter space. Symbols: simulation with coupling radius $0.02/H$. (b) Two-level memory with $\omega,\Gamma\ll H$: decay rate of a record stored in the energy levels (dashed) and of the longest-lived record, Eq.~\eqref{eq:slowest} (solid). (c) Response of the gradient of a conformally coupled field at the memory, in de Sitter space (solid) and in an inertial flat bath at the same temperature (dashed), Eq.~\eqref{eq:dipole}. Only the first is nonzero at $\omega=0$.}
+\label{fig:memory}
+\end{figure*}
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{coin-timeline.png}
+\caption{One coin toss as a computed timeline. The two branches are drawn at $\pm D_\tau/2$, so that their separation is the distinguishability for the combined algebra of memory and field, with $\omega_r=2H$, $\gamma=0.1H$, $\mu=H$, and $q_0=1/H$. Each band spans the two bounds of Eq.~\eqref{eq:twosided}: $D_\tau$ lies between $0.69$ and $0.81$ at the toss and between $0.28$ and $0.35$, $0.11$ and $0.13$, and $0.04$ and $0.05$ at $H\tau=10$, $20$, and $30$.}
+\label{fig:timeline}
+\end{figure}
+
+\subsection{Nearly degenerate memories: a temperature effect}\label{sec:two}
+Now let the memory have finitely many levels, Hamiltonian $H_M$, and weak coupling $g\sum_jm_j\otimes\phi$. To order $g^2$ its transition rates are set by the response function $\mathcal G(\omega)=\int\dd t\,e^{i\omega t}\langle\phi(t)\phi(0)\rangle$ for energy $\omega$ given to the field. In the Bunch--Davies state~\cite{Kaplanek2020},
+\begin{equation}
+\mathcal G(\omega)=\frac{He^{\pi\omega/H}}{4\pi^3}\left|\Gamma\!\left(\tfrac{\lambda_+}2+\tfrac{i\omega}{2H}\right)\Gamma\!\left(\tfrac{\lambda_-}2+\tfrac{i\omega}{2H}\right)\right|^2 ,
+\label{eq:G}
+\end{equation}
+which for conformal coupling reduces to $\mathcal G=(\omega/2\pi)/(1-e^{-2\pi\omega/H})$. For a two-level memory with $H_M=\omega\sigma_z/2$ and coupling $g\sigma_x\phi$, a record stored in the energy levels decays at the rate
+\begin{equation}
+\Gamma=g^2[\mathcal G(\omega)+\mathcal G(-\omega)]\;\xrightarrow{\rm conformal}\;\frac{g^2\omega}{2\pi}\coth\frac{\pi\omega}{H},
+\label{eq:Gamma}
+\end{equation}
+in line with the known loss of initial-state memory~\cite{Yu2011,Kaplanek2020}. For $\omega\ll H$ it is
+\begin{equation}
+\Gamma\simeq\frac{g^2H}{2\pi^2}.
+\label{eq:floor}
+\end{equation}
+
+Two warnings are in order. The first is that this rate is an effect of temperature. For conformal coupling, an inertial memory in a flat thermal bath at the same temperature $H/2\pi$ has the same response and hence the same Eqs.~\eqref{eq:Gamma} and \eqref{eq:floor}~\cite{WilsonGerow2024}. In the flat-space vacuum the rate would vanish as $\omega\to0$.
+
+The second is that $1/\Gamma$ is not the lifetime of the best record. For $\omega,\Gamma\ll H$ the Bloch vector obeys $\dot x=-\omega y$, $\dot y=\omega x-\Gamma y$, $\dot z=-\Gamma z$, up to the small equilibrium polarization and after frequency renormalization, because the coupling conserves $\sigma_x$. Maximized over all encodings, the longest-lived record decays at the rate
+\begin{equation}
+\kappa_{\rm rec}=\frac\Gamma2-\operatorname{Re}\sqrt{\frac{\Gamma^2}4-\omega^2}\simeq
+\begin{cases}\Gamma/2,&\omega\ge\Gamma/2,\\ \omega^2/\Gamma,&\omega\ll\Gamma,\end{cases}
+\label{eq:slowest}
+\end{equation}
+with a crossover at $\omega=\Gamma/2$ [Fig.~\ref{fig:memory}(b)]. For example, $g^2=10^{-3}$ and $\omega=10^{-6}H$ give $\Gamma=5.1\times10^{-5}H$ and $\kappa_{\rm rec}=2.0\times10^{-8}H$. The two limits do not commute: $g\to0$ at fixed $\omega$ gives $\Gamma/2$, whereas $\omega\to0$ at fixed $g$ gives zero. A nearly degenerate memory that stores its record in the basis monitored by the field can thus keep it for a long time, with or without a horizon.
+
+More generally, in the weak-coupling (Davies) limit~\cite{Davies1974} the memory forgets its initial state exponentially fast if $\mathcal G>0$ at all its Bohr frequencies and no nontrivial operator commutes with $H_M$ and all $m_j$~\cite{Spohn1977}. For conformal coupling, a rigorous theorem on return to equilibrium for all observables of memory and field exists in the conformally related Rindler setting~\cite{DeBievre2006}. We have not verified its conditions here.
+
+\subsection{Memories that respond to the horizon itself}\label{sec:dipole}
+Two kinds of memory can tell a horizon from an inertial thermal bath.
+
+\emph{Massive fields.} In flat space a massive field at rest with the memory, in the vacuum or in a thermal bath, has $\mathcal G(\omega)=0$ for $|\omega|<m$, so a memory with gap $\omega<m$ keeps its records at order $g^2$. In de Sitter space Eq.~\eqref{eq:G} is strictly positive for every real $\omega$ and every $m>0$. At $\omega=0$ it is $0.15H$ for $m=H$ and $3.0\times10^{-3}H$ for $m=2H$, and it falls as $(m/2\pi)e^{-\pi m/H}$ for $m\gg H$.
+
+\emph{Dipoles.} Let the memory couple to the gradient of a conformal field at its position. In de Sitter space and in a flat bath at temperature $H/2\pi$ the response per direction is
+\begin{equation}
+\mathcal G_{\rm d}(\omega)=\frac{\mathcal G(\omega)}3\times\begin{cases}\omega^2+H^2&\text{(de Sitter)},\\ \omega^2&\text{(thermal bath)}.\end{cases}
+\label{eq:dipole}
+\end{equation}
+The first line follows from
+\begin{equation}
+\langle\partial_i\phi(t)\,\partial_j\phi(0)\rangle=\frac{\delta_{ij}H^4}{32\pi^2\sinh^4(Ht/2)}
+\end{equation}
+along the observer's worldline. The extra term is known from accelerated and de Sitter observers~\cite{WilsonGerow2024,Li2025} and survives at $\omega=0$ [Fig.~\ref{fig:memory}(c)]. In flat space the centrifugal barrier $\ell(\ell+1)/r_*^2$ of the $\ell=1$ waves shuts off low frequencies. In the patch this barrier decays exponentially and lets them through to the horizon.
+
+The contrast is sharpest for a memory with equal energies, $H_M=0$, and isotropic coupling $g\sum_i\sigma_i\partial_i\phi$. No operator other than 1 commutes with all three $\sigma_i$, so there is no protected basis. In the weak-coupling limit $\dot\rho=g^2\mathcal G_{\rm d}(0)\sum_i(\sigma_i\rho\sigma_i-\rho)$, and every component of the Bloch vector decays at
+\begin{equation}
+\Gamma_{\rm iso}=4g^2\mathcal G_{\rm d}(0)=\begin{cases}g^2H^3/3\pi^2&\text{(de Sitter)},\\ 0&\text{(thermal bath)}.\end{cases}
+\label{eq:iso}
+\end{equation}
+Whatever the encoding, the horizon erases every record here, and an inertial bath at the same temperature erases none at this order. For the electromagnetic field $\langle E_iE_j\rangle=\langle B_iB_j\rangle$ is twice the scalar gradient correlation, and $\mathcal G_E(0)=H^3/6\pi^2$ reproduces the decoherence rate of Ref.~\cite{Li2025}. A spin with coupling $-\mu_{\rm m}\boldsymbol\sigma\cdot\mathbf B$ and no applied field therefore loses its record at the rate $2\mu_{\rm m}^2H^3/3\pi^2$.
+
+\subsection{Permanent records}\label{sec:permanent}
+A record is permanent if a projection $P$ commutes with $H_M$ and with every coupling. Then $P$ is conserved, belongs to $\mathcal M_\tau$ for all $\tau$, and lies in the tail. By Theorem~\ref{thm:law} the corresponding branches stay distinguishable forever. The $\sigma_x$ record at exactly $\omega=0$ in Sec.~\ref{sec:two} is an example. Such protection requires an exact symmetry that nothing accessible violates. If quantum gravity has no exact global symmetries, as is often conjectured, only conserved gauge charges could provide it, but our results do not rely on this.
+
+\section{Relation to previous work}\label{sec:previous}
+\emph{Quantum K-systems.} Decreasing families of algebras with trivial intersection have been studied for decades. Narnhofer and Thirring introduced quantum K-systems~\cite{Narnhofer1989} and their algebraic form~\cite{Narnhofer1990}. Ouseph \emph{et al.}~\cite{Ouseph2024} use the same conditions, link them to half-sided modular inclusions, and derive exponential decay of modular correlators. Related ideas have been applied to information loss~\cite{Furuya2023} and to emergent spacetime~\cite{Gesteau2024}. Theorem~\ref{thm:ds}(a) places the static patch in this known class.
+
+\emph{Light-cone algebras in flat space.} Buchholz~\cite{Buchholz1977} used the fact that massless particles escape an observer's future light cone while massive ones do not, and Buchholz and Roberts~\cite{Buchholz2014} stress the loss of information that results. Fr\"ohlich and Pizzo~\cite{Frohlich2021} derive strictly decreasing algebras from it, with an atom's internal observables included, as part of an account of events in quantum mechanics~\cite{Frohlich2019}. Equation~\eqref{eq:flatmemory} puts numbers on this for an oscillator.
+
+\emph{Horizons and decoherence.} Danielson, Satishchandran, and Wald showed that horizons decohere superpositions~\cite{Danielson2023}. The zero-frequency noise responsible was identified locally for accelerated observers~\cite{WilsonGerow2024} and for de Sitter space~\cite{Li2025}. References~\cite{Danielson2025,Danielson2026} analyze how well coherent states on a horizon can be distinguished and contain the optimal displacement behind the upper bound in Eq.~\eqref{eq:twosided}. These works ask how a horizon creates which-path records. We ask how long records stay readable on the observer's side. The work closest in aim is that of Sia~\cite{Sia2026}, who combines diminishing potentialities with horizon decoherence for nested algebras on horizon cuts and works out a Rindler example (see also Ref.~\cite{Sia2025} for large-$N$ algebras). We found no tail theorem, relative entropy, or decay law for distinguishability there. Relative entropies of coherent states are known for de Sitter wedges and diamonds~\cite{Frob2023,DAngelo2024} and as functions of a null cut~\cite{Ciolli2022,Hollands2019}. Bousso and Susskind~\cite{Bousso2012} used a causal diamond to define branches, and Mirbabayi~\cite{Mirbabayi2021} derived the Markovian relaxation of an interacting light field in the static patch.
+
+\emph{Records and recoherence.} Strasberg \emph{et al.}~\cite{Strasberg2026} also quantify records by state discrimination, for histories of isolated finite systems, and find numerically that histories with atypical Born frequencies recohere strongly. Riedel~\cite{Riedel2025} asks whether branch decompositions can violate the tree structure, which he expects to hold at least until thermalization, and emergent branching has since been exhibited in a chaotic many-body model~\cite{Pilatowsky2026}. Our result is about the records available to one observer and is consistent with a tree of branches in the global state.
+
+To our knowledge, three things are new here: the use of tail triviality as a criterion for when measurement branches become indistinguishable, the exact decay rate of their distinguishability in de Sitter space, and the extension of both to an algebra that contains the observer's memory.
+
+\section{Discussion}
+\subsection{Picture}
+Told through the records that an observer can still read, the history of a measurement opens at the measurement and closes later. It ends in the thermal state of the static patch, whatever the outcome was. The global state keeps both branches, and the interference between them does not come back. Two-time formulations~\cite{Aharonov2017} impose a final condition, whereas the common end state here comes out of the dynamics. In 't~Hooft's proposal~\cite{tHooft2000} distinct states evolve into the same state, whereas here only the accessible algebra loses the distinction. Once a record is lost, no accessible observable answers the question of which outcome occurred. This fits Hartle's view that statements about the past rest on present records~\cite{Hartle1998}.
+
+\subsection{Time scales}\label{sec:scales}
+Losing records to the horizon takes a long time. If $S(\tau)\simeq S_0e^{-2\Delta H\tau}$, Pinsker's inequality guarantees $D_\tau\le\epsilon$ after the time
+\begin{equation}
+\tau_\epsilon=\frac1{2\Delta H}\ln\frac{S_0}{2\epsilon^2}.
+\end{equation}
+Take $S_0=2\pi E/H_\Lambda$, $E=1$~J, $\Delta=\tfrac32$, $\epsilon=10^{-2}$, and the asymptotic rate $H_\Lambda=H_0\sqrt{\Omega_\Lambda}\simeq1.8\times10^{-18}\,{\rm s}^{-1}$~\cite{Planck2020}. Then $\tau_\epsilon$ is about $43/H_\Lambda\approx8\times10^{11}$~yr for the field.
+
+For a two-level memory the lifetime of the longest-lived record is $1/\kappa_{\rm rec}$. By Eqs.~\eqref{eq:floor} and \eqref{eq:slowest} it is $2/\Gamma\approx7\times10^{11}\,g^{-2}$~yr when $\Gamma/2\le\omega\ll H_\Lambda$. When $\omega\ll\Gamma$ it is $\Gamma/\omega^2$, which is longer and grows without limit as $\omega\to0$. For a free electron spin the rate of Sec.~\ref{sec:dipole} is only about $10^{-80}H_\Lambda$. If a barrier $E_b$ must be crossed thermally, the rate carries a factor $e^{-2\pi E_b/H_\Lambda}$, and for $E_b=1$~eV the exponent is about $5\times10^{33}$.
+
+Real records are erased by other means. The temperature $H_\Lambda/2\pi$ is about $2\times10^{-30}$~K. By Eq.~\eqref{eq:Gamma}, which is proportional to the temperature at small gaps, a bath at 2.7~K relaxes the same memory $10^{30}$ times faster. Ordinary thermal noise and radiation act long before the horizon does. Krauss and Starkman~\cite{Krauss2000} discussed finite memory lifetimes in a universe with a cosmological constant on energetic grounds.
+
+\subsection{Limits}
+(a) Record loss is relative to an observer. The global state retains the distinction, and we claim no recoherence. (b) Theorem~\ref{thm:law} is general, but we show that the tail is trivial only for free fields and for a linear memory in the pointlike limit. The results for memories with finitely many levels hold at weak coupling. (c) The exact rate requires coherent states, $b\ne0$, and $m\ne3H/2$. (d) The memory is minimal and does not model a macroscopic observer. (e) Gravitational backreaction is neglected. If the patch has a finite-dimensional Hilbert space, recurrences would eventually bring records back~\cite{Boddy2016}. (f) For a massless, minimally coupled scalar $\Delta=0$ and Lemma~\ref{lem:complete} fails. (g) The effect cannot be tested with a real coin. Analog systems with an effective horizon may allow tests of Eq.~\eqref{eq:dipole}.
+
+\subsection{Outlook}
+The next steps we would like to see are a proof of tail triviality for a memory with finitely many levels at nonzero coupling, a treatment of charged memories with their Coulomb fields, and an extension to linearized gravity. Interactions could be approached along the lines of Ref.~\cite{Mirbabayi2021}. It would also be interesting to examine the criterion $\mathcal M_\infty=\C$ in the algebraic description of de Sitter space with an observer~\cite{Chandrasekaran2023}.
+
+\section*{Data availability}
+No experimental data were used. The code that produces the numerical results, Table~\ref{tab:rates}, and Figs.~\ref{fig:merging}--\ref{fig:timeline} is openly available at \url{https://github.com/eggshell101/timeline}, Ref.~\cite{Code}.
+
+\begin{acknowledgments}
+The author thanks Vellore Institute of Technology, Vellore, India.
+\end{acknowledgments}
+
+\appendix*
+\renewcommand{\theequation}{A\arabic{equation}}
+\section{Derivation of the two-sided bound}\label{app:bounds}
+This Appendix proves Eqs.~\eqref{eq:twosided} and \eqref{eq:kappa} and then states which steps were known.
+
+\emph{Setting.} Let $\lambda_0=e^{H\tau}/H$ be the cut. A point beyond it is $\lambda=\lambda_0(1+e^s)$ with $s=\ln(e^{H(u-\tau)}-1)$. We write $\Phi(s,\Omega)$ for the profile $\varphi_h$ as a function of $s$ and $\tilde\Phi(\omega)=\int\dd s\,e^{i\omega s}\Phi(s)$, leaving out the index $\tau$ and the argument $\Omega$. By Lemma~\ref{lem:complete}, $\mathcal A_\tau$ is generated by the horizon field on $\lambda>\lambda_0$, with the two-point function
+\begin{equation}
+\langle\partial_\lambda\phi_h\,\partial_{\lambda'}\phi_h\rangle=-\frac1{4\pi}\,\frac{\delta(\Omega,\Omega')}{(\lambda-\lambda'-i0)^2},
+\label{eq:chiral}
+\end{equation}
+where $\delta(\Omega,\Omega')$ is normalized with respect to $\dd A$. This is the vacuum of a chiral field on the whole line $\lambda\in\mathbb R$, so $\mathcal A_\tau$ can be represented on the Fock space of that field. For a real profile $h(\lambda,\Omega)$ on the whole line let $|h\rangle$ be the coherent state vector with $\langle\phi_h\rangle=h$. Its overlap with the vacuum vector $|0\rangle$ is $|\langle0|h\rangle|=e^{-N[h]/2}$, where
+\begin{align}
+N[h]&=\frac1{2\pi}\int\!\dd A\int\!\dd k\,|k|\,|\tilde h(k)|^2\nonumber\\
+&=\frac1{2\pi}\int\!\dd A\iint\!\dd\lambda\,\dd\lambda'\,\frac{[h(\lambda)-h(\lambda')]^2}{(\lambda-\lambda')^2}
+\label{eq:N}
+\end{align}
+is the mean particle number.
+
+\emph{Upper bound.} On $\mathcal A_\tau$ the state $|h\rangle$ depends only on the values of $h$ for $\lambda>\lambda_0$. If $h=\varphi_h$ there, the vectors $|0\rangle$ and $|h\rangle$ therefore reproduce a pair of states with the same $D_\tau$ as the two branches, whatever $h$ is for $\lambda<\lambda_0$. Two state vectors with overlap $F$ have trace distance $\sqrt{1-F^2}$, and restriction to a subalgebra cannot increase it. Hence
+\begin{equation}
+D_\tau\le\sqrt{1-e^{-N[h]}}\quad\text{for every such }h ,
+\label{eq:anyh}
+\end{equation}
+and it remains to make $N[h]$ small. Write $\chi(s)$ for the value of $h$ at $\lambda=\lambda_0(1-e^s)$. In these variables the kernel $\dd\lambda\,\dd\lambda'/(\lambda-\lambda')^2$ becomes $\dd s\,\dd s'/4\sinh^2\frac{s-s'}2$ for two points on the same side of the cut and $\dd s\,\dd s'/4\cosh^2\frac{s-s'}2$ for points on opposite sides. With the integrals
+\begin{align}
+\int\!\dd s\,\frac{1-\cos\omega s}{4\sinh^2(s/2)}&=\pi\omega\coth\pi\omega-1,\nonumber\\
+\int\!\dd s\,\frac{\cos\omega s}{4\cosh^2(s/2)}&=\frac{\pi\omega}{\sinh\pi\omega},
+\end{align}
+Eq.~\eqref{eq:N} turns into
+\begin{align}
+N[h]&=\int\!\frac{\dd A}{2\pi}\!\int\!\dd\omega\,\omega\Bigl[\coth(\pi\omega)\bigl(|\tilde\Phi|^2+|\tilde\chi|^2\bigr)-\frac{2\operatorname{Re}\tilde\Phi\tilde\chi^*}{\sinh\pi\omega}\Bigr]\nonumber\\
+&=\int\!\frac{\dd A}{2\pi}\!\int\!\dd\omega\,\omega\Bigl[\tanh(\pi\omega)|\tilde\Phi|^2\nonumber\\
+&\qquad\quad+\coth(\pi\omega)\Bigl|\tilde\chi-\frac{\tilde\Phi}{\cosh\pi\omega}\Bigr|^2\Bigr].
+\label{eq:square}
+\end{align}
+This was derived for profiles that vanish near the cut. Such profiles are dense in the norm $N^{1/2}$, and both terms in the last form are nonnegative, so the last form holds for every $h$ with finite $N[h]$. That includes profiles with $\varphi_h\ne0$ at the cut, for which $\tilde\Phi$ has a pole at $\omega=0$. The first term does not depend on $\chi$. The second vanishes for $\tilde\chi=\tilde\Phi/\cosh\pi\omega$, that is, for
+\begin{equation}
+\chi(s)=\int\!\dd s'\,\frac{\Phi(s')}{2\pi\cosh\frac{s-s'}2},
+\label{eq:chi}
+\end{equation}
+which has the same limit at the cut as $\Phi$. The minimum is
+\begin{equation}
+N_{\min}=\int\!\frac{\dd A}{2\pi}\int\!\dd\omega\,\omega\tanh(\pi\omega)|\tilde\Phi|^2=\frac{\delta_\tau^2}4 ,
+\label{eq:Nmin}
+\end{equation}
+and Eq.~\eqref{eq:anyh} becomes the right half of Eq.~\eqref{eq:twosided}. The overlap at the minimum is $F=e^{-\delta_\tau^2/8}$.
+
+\emph{Lower bound.} Measure $J=\int\dd A\int\dd s\,g\,\partial_s\phi_h$ with a real function $g(s,\Omega)$. In both branches $J$ is Gaussian. The variance and the difference of the means are
+\begin{align}
+\sigma^2&=\int\!\dd A\int\!\frac{\dd\omega}{2\pi}\,\frac\omega4\coth(\pi\omega)\,|\tilde g|^2,\nonumber\\
+\mu&=\int\!\dd A\int\!\frac{\dd\omega}{2\pi}\,\tilde g^*(-i\omega)\tilde\Phi .
+\end{align}
+The Cauchy--Schwarz inequality gives $\mu^2\le\sigma^2\delta_\tau^2$, with equality for $\tilde g\propto-i\tanh(\pi\omega)\tilde\Phi$. This $g$ is real and is a limit of functions in $C_0^\infty$, for which $J$ is an observable of $\mathcal A_\tau$. As in step 2 of Theorem~\ref{thm:rate}, $D_\tau\ge\erf(|\mu|/2\sqrt2\,\sigma)$, and the supremum over $g$ is the left half of Eq.~\eqref{eq:twosided}.
+
+\emph{Comparison with the entropy.} In the variable $s$, Eq.~\eqref{eq:affine} is $S=\int\dd A\int\dd\omega\,\omega^2|\tilde\Phi|^2$. Since $\tanh x\le x$ for $x\ge0$, $\delta_\tau^2\le2S$.
+
+\emph{Leading mode.} For $\varphi_h=be^{-\Delta Hu}$ we have $\Phi=be^{-\Delta H\tau}(1+e^s)^{-\Delta}$, and
+\begin{equation}
+\int\!\dd s\,e^{i\omega s}\,\partial_s(1+e^s)^{-\Delta}=-\frac{\Gamma(1+i\omega)\Gamma(\Delta-i\omega)}{\Gamma(\Delta)} .
+\end{equation}
+With $|\Gamma(1+i\omega)|^2=\pi\omega/\sinh\pi\omega$ and $|\Gamma(\frac12+i\omega)|^2=\pi/\cosh\pi\omega$, Eq.~\eqref{eq:delta} becomes
+\begin{equation}
+\delta_\tau^2=\frac{8b^2e^{-2\Delta H\tau}}{H^2\,\Gamma(\Delta)^2}\int_{-\infty}^\infty\!\dd\omega\,\bigl|\Gamma(\tfrac12+i\omega)\Gamma(\Delta+i\omega)\bigr|^2 .
+\end{equation}
+Barnes' first lemma gives $\pi\Gamma(\Delta+\frac12)^2/\Delta$ for the integral, which is Eq.~\eqref{eq:kappa}. The remainder $\rho$ in Eq.~\eqref{eq:leading} changes $\delta_\tau$ by at most $O(e^{-(\Delta+\epsilon)H\tau})$, because $\delta_\tau$ is a norm of the profile and is bounded by $\sqrt{2S}$.
+
+\emph{What was known.} The choice $\tilde\chi=\tilde\Phi/\cosh\pi\omega$ and the value \eqref{eq:Nmin} are due to Danielson \emph{et al.}~\cite{Danielson2025} [Eqs.~(22) and (31) of arXiv:2501.04773], who minimized the particle number for profiles that vanish at the cut and argued that the solution remains optimal otherwise. Danielson and Satishchandran~\cite{Danielson2026} treat general cuts and expect the resulting overlap to be the Uhlmann fidelity of the restricted states, although its optimality has been shown only among coherent states. For finitely many modes equality is known~\cite{Scutaru1998}. We do not need equality, because Eq.~\eqref{eq:anyh} holds for every $h$; it is the elementary form, for state vectors, of the inequality $D\le\sqrt{1-F^2}$~\cite{Fuchs1999}. Our additions are the completed square \eqref{eq:square}, which covers profiles that do not vanish at the cut, the lower bound, the observation that both bounds depend on the same $\delta_\tau$ and so differ by the factor $\sqrt{\pi/2}$ when it is small, and the closed form of $\kappa$.
+
+\begin{thebibliography}{99}
+\bibitem{Everett1957} H. Everett, ``Relative state'' formulation of quantum mechanics, \href{https://doi.org/10.1103/RevModPhys.29.454}{Rev. Mod. Phys. \textbf{29}, 454 (1957)}.
+\bibitem{Bassi2013} A. Bassi, K. Lochan, S. Satin, T. P. Singh, and H. Ulbricht, Models of wave-function collapse, underlying theories, and experimental tests, \href{https://doi.org/10.1103/RevModPhys.85.471}{Rev. Mod. Phys. \textbf{85}, 471 (2013)}.
+\bibitem{Riedel2025} C. J. Riedel, Wavefunction branches demand a definition!, \href{https://doi.org/10.22331/qv-2025-06-16-85}{Quantum Views \textbf{9}, 85 (2025)}.
+\bibitem{Taylor2025} J. K. Taylor and I. P. McCulloch, Wavefunction branching: When you can't tell pure states from mixed states, \href{https://doi.org/10.22331/q-2025-03-25-1670}{Quantum \textbf{9}, 1670 (2025)}.
+\bibitem{Boddy2016} K. K. Boddy, S. M. Carroll, and J. Pollack, De Sitter space without dynamical quantum fluctuations, \href{https://doi.org/10.1007/s10701-016-9996-8}{Found. Phys. \textbf{46}, 702 (2016)}.
+\bibitem{Arveson1997} W. Arveson, Pure $E_0$-semigroups and absorbing states, \href{https://doi.org/10.1007/s002200050128}{Commun. Math. Phys. \textbf{187}, 19 (1997)}.
+\bibitem{Narnhofer1989} H. Narnhofer and W. Thirring, Quantum K-systems, \href{https://doi.org/10.1007/BF01228341}{Commun. Math. Phys. \textbf{125}, 565 (1989)}.
+\bibitem{Narnhofer1990} H. Narnhofer and W. Thirring, Algebraic K-systems, \href{https://doi.org/10.1007/BF00398366}{Lett. Math. Phys. \textbf{20}, 231 (1990)}.
+\bibitem{Helstrom1969} C. W. Helstrom, Quantum detection and estimation theory, \href{https://doi.org/10.1007/BF01007479}{J. Stat. Phys. \textbf{1}, 231 (1969)}.
+\bibitem{Zurek2009} W. H. Zurek, Quantum Darwinism, \href{https://doi.org/10.1038/nphys1202}{Nat. Phys. \textbf{5}, 181 (2009)}.
+\bibitem{Englert1996} B.-G. Englert, Fringe visibility and which-way information: An inequality, \href{https://doi.org/10.1103/PhysRevLett.77.2154}{Phys. Rev. Lett. \textbf{77}, 2154 (1996)}.
+\bibitem{Elouard2021} C. Elouard, P. Lewalle, S. K. Manikandan, S. Rogers, A. Frank, and A. N. Jordan, Quantum erasing the memory of Wigner's friend, \href{https://doi.org/10.22331/q-2021-07-08-498}{Quantum \textbf{5}, 498 (2021)}.
+\bibitem{Gisin1990} N. Gisin, Weinberg's non-linear quantum mechanics and supraluminal communications, \href{https://doi.org/10.1016/0375-9601(90)90786-N}{Phys. Lett. A \textbf{143}, 1 (1990)}.
+\bibitem{Banks1984} T. Banks, L. Susskind, and M. E. Peskin, Difficulties for the evolution of pure states into mixed states, \href{https://doi.org/10.1016/0550-3213(84)90184-6}{Nucl. Phys. B \textbf{244}, 125 (1984)}.
+\bibitem{Frohlich2019} J. Fr\"ohlich, Relativistic quantum theory, \href{https://doi.org/10.1007/978-3-030-46777-7_19}{in \emph{Do Wave Functions Jump?}, Fundamental Theories of Physics (Springer, Cham, 2021), p. 237, arXiv:1912.00726}.
+\bibitem{Frohlich2021} J. Fr\"ohlich and A. Pizzo, The time-evolution of states in quantum mechanics according to the ETH-approach, \href{https://doi.org/10.1007/s00220-021-04225-5}{Commun. Math. Phys. \textbf{389}, 1673 (2022)}.
+\bibitem{Gibbons1977} G. W. Gibbons and S. W. Hawking, Cosmological event horizons, thermodynamics, and particle creation, \href{https://doi.org/10.1103/PhysRevD.15.2738}{Phys. Rev. D \textbf{15}, 2738 (1977)}.
+\bibitem{Kay1991} B. S. Kay and R. M. Wald, Theorems on the uniqueness and thermal properties of stationary, nonsingular, quasifree states on spacetimes with a bifurcate Killing horizon, \href{https://doi.org/10.1016/0370-1573(91)90015-E}{Phys. Rep. \textbf{207}, 49 (1991)}.
+\bibitem{Pinamonti2005} N. Pinamonti, De Sitter quantum scalar field and horizon holography, \href{https://doi.org/10.48550/arXiv.hep-th/0505179}{arXiv:hep-th/0505179}.
+\bibitem{Dappiaggi2009} C. Dappiaggi, V. Moretti, and N. Pinamonti, Cosmological horizons and reconstruction of quantum field theories, \href{https://doi.org/10.1007/s00220-008-0653-8}{Commun. Math. Phys. \textbf{285}, 1129 (2009)}.
+\bibitem{Chernoff1973} P. R. Chernoff, Essential self-adjointness of powers of generators of hyperbolic equations, \href{https://doi.org/10.1016/0022-1236(73)90003-7}{J. Funct. Anal. \textbf{12}, 401 (1973)}.
+\bibitem{Araki1964} H. Araki, Von Neumann algebras of local observables for free scalar field, \href{https://doi.org/10.1063/1.1704063}{J. Math. Phys. \textbf{5}, 1 (1964)}.
+\bibitem{Casini2019} H. Casini, S. Grillo, and D. Pontello, Relative entropy for coherent states from Araki formula, \href{https://doi.org/10.1103/PhysRevD.99.125020}{Phys. Rev. D \textbf{99}, 125020 (2019)}.
+\bibitem{Longo2019} R. Longo, Entropy of coherent excitations, \href{https://doi.org/10.1007/s11005-019-01196-6}{Lett. Math. Phys. \textbf{109}, 2587 (2019)}.
+\bibitem{Wall2012} A. C. Wall, Proof of the generalized second law for rapidly changing fields and arbitrary horizon slices, \href{https://doi.org/10.1103/PhysRevD.85.104049}{Phys. Rev. D \textbf{85}, 104049 (2012)}.
+\bibitem{Casini2017} H. Casini, E. Test\'e, and G. Torroba, Modular Hamiltonians on the null plane and the Markov property of the vacuum state, \href{https://doi.org/10.1088/1751-8121/aa7eaa}{J. Phys. A \textbf{50}, 364001 (2017)}.
+\bibitem{Vasy2010} A. Vasy, The wave equation on asymptotically de Sitter-like spaces, \href{https://doi.org/10.1016/j.aim.2009.07.005}{Adv. Math. \textbf{223}, 49 (2010)}.
+\bibitem{Hintz2021} P. Hintz and Y. Xie, Quasinormal modes and dual resonant states on de Sitter space, \href{https://doi.org/10.1103/PhysRevD.104.064037}{Phys. Rev. D \textbf{104}, 064037 (2021)}.
+\bibitem{Hiai1981} F. Hiai, M. Ohya, and M. Tsukada, Sufficiency, KMS condition and relative entropy in von Neumann algebras, \href{https://doi.org/10.2140/pjm.1981.96.99}{Pac. J. Math. \textbf{96}, 99 (1981)}.
+\bibitem{Ouseph2024} S. Ouseph, K. Furuya, N. Lashkari, K. L. Leung, and M. Moosa, Local Poincar\'e algebra from quantum chaos, \href{https://doi.org/10.1007/JHEP01(2024)112}{J. High Energy Phys. \textbf{01} (2024) 112}.
+\bibitem{Sadowski1971} P. Sadowski and S. L. Woronowicz, Total sets in quantum field theory, \href{https://doi.org/10.1016/0034-4877(71)90024-3}{Rep. Math. Phys. \textbf{2}, 113 (1971)}.
+\bibitem{Buchholz2014} D. Buchholz and J. E. Roberts, New light on infrared problems: Sectors, statistics, symmetries and spectrum, \href{https://doi.org/10.1007/s00220-014-2004-2}{Commun. Math. Phys. \textbf{330}, 935 (2014)}.
+\bibitem{Unruh1976} W. G. Unruh, Notes on black-hole evaporation, \href{https://doi.org/10.1103/PhysRevD.14.870}{Phys. Rev. D \textbf{14}, 870 (1976)}.
+\bibitem{Danielson2025} D. L. Danielson, J. Kudler-Flam, G. Satishchandran, and R. M. Wald, How to minimize the decoherence caused by black holes, \href{https://doi.org/10.1103/67vv-km43}{Phys. Rev. D \textbf{112}, 025012 (2025)}.
+\bibitem{Danielson2026} D. L. Danielson and G. Satishchandran, Horizons and soft quantum information, \href{https://doi.org/10.1103/mk9b-3qzz}{Phys. Rev. D \textbf{114}, 085003 (2026)}.
+\bibitem{Allen1986} B. Allen and T. Jacobson, Vector two-point functions in maximally symmetric spaces, \href{https://doi.org/10.1007/BF01211169}{Commun. Math. Phys. \textbf{103}, 669 (1986)}.
+\bibitem{Lin2006} S.-Y. Lin and B. L. Hu, Accelerated detector-quantum field correlations: From vacuum fluctuations to radiation flux, \href{https://doi.org/10.1103/PhysRevD.73.124018}{Phys. Rev. D \textbf{73}, 124018 (2006)}.
+\bibitem{Kaplanek2020} G. Kaplanek and C. P. Burgess, Hot cosmic qubits: Late-time de Sitter evolution and critical slowing down, \href{https://doi.org/10.1007/JHEP02(2020)053}{J. High Energy Phys. \textbf{02} (2020) 053}.
+\bibitem{Yu2011} H. Yu, Open quantum system approach to the Gibbons-Hawking effect of de Sitter space-time, \href{https://doi.org/10.1103/PhysRevLett.106.061101}{Phys. Rev. Lett. \textbf{106}, 061101 (2011)}.
+\bibitem{WilsonGerow2024} J. Wilson-Gerow, A. Dugad, and Y. Chen, Decoherence by warm horizons, \href{https://doi.org/10.1103/PhysRevD.110.045002}{Phys. Rev. D \textbf{110}, 045002 (2024)}.
+\bibitem{Davies1974} E. B. Davies, Markovian master equations, \href{https://doi.org/10.1007/BF01608389}{Commun. Math. Phys. \textbf{39}, 91 (1974)}.
+\bibitem{Spohn1977} H. Spohn, An algebraic condition for the approach to equilibrium of an open $N$-level system, \href{https://doi.org/10.1007/BF00420668}{Lett. Math. Phys. \textbf{2}, 33 (1977)}.
+\bibitem{DeBievre2006} S. De Bi\`evre and M. Merkli, The Unruh effect revisited, \href{https://doi.org/10.1088/0264-9381/23/22/026}{Classical Quantum Gravity \textbf{23}, 6525 (2006)}.
+\bibitem{Li2025} R. Li, Note on the local calculation of decoherence of quantum superpositions in de Sitter spacetime, \href{https://doi.org/10.1103/PhysRevD.111.044022}{Phys. Rev. D \textbf{111}, 044022 (2025)}.
+\bibitem{Furuya2023} K. Furuya, N. Lashkari, M. Moosa, and S. Ouseph, Information loss, mixing and emergent type III$_1$ factors, \href{https://doi.org/10.1007/JHEP08(2023)111}{J. High Energy Phys. \textbf{08} (2023) 111}.
+\bibitem{Gesteau2024} E. Gesteau, Emergent spacetime and the ergodic hierarchy, \href{https://doi.org/10.1103/PhysRevD.110.106005}{Phys. Rev. D \textbf{110}, 106005 (2024)}.
+\bibitem{Buchholz1977} D. Buchholz, Collision theory for massless bosons, \href{https://doi.org/10.1007/BF01625781}{Commun. Math. Phys. \textbf{52}, 147 (1977)}.
+\bibitem{Danielson2023} D. L. Danielson, G. Satishchandran, and R. M. Wald, Killing horizons decohere quantum superpositions, \href{https://doi.org/10.1103/PhysRevD.108.025007}{Phys. Rev. D \textbf{108}, 025007 (2023)}.
+\bibitem{Sia2026} B.-S. Sia, Adapted Fr\"ohlich-Pizzo model for horizon-induced decoherence, \href{https://doi.org/10.48550/arXiv.2610.29363}{arXiv:2610.29363}.
+\bibitem{Sia2025} B. S. Sia, Principle of diminishing potentialities in large $N$ algebras, \href{https://doi.org/10.1007/JHEP07(2026)026}{J. High Energy Phys. \textbf{07} (2026) 026}.
+\bibitem{Frob2023} M. B. Fr\"ob, A. Much, and K. Papadopoulos, Relative entropy in de Sitter spacetime is a Noether charge, \href{https://doi.org/10.1103/PhysRevD.108.105004}{Phys. Rev. D \textbf{108}, 105004 (2023)}.
+\bibitem{DAngelo2024} E. D'Angelo, M. B. Fr\"ob, S. Galanda, P. Meda, A. Much, and K. Papadopoulos, Entropy-area law and temperature of de Sitter horizons from modular theory, \href{https://doi.org/10.1093/ptep/ptae003}{Prog. Theor. Exp. Phys. \textbf{2024}, 021A01 (2024)}.
+\bibitem{Ciolli2022} F. Ciolli, R. Longo, A. Ranallo, and G. Ruzzi, Relative entropy and curved spacetimes, \href{https://doi.org/10.1016/j.geomphys.2021.104416}{J. Geom. Phys. \textbf{172}, 104416 (2022)}.
+\bibitem{Hollands2019} S. Hollands and A. Ishibashi, News versus information, \href{https://doi.org/10.1088/1361-6382/ab3c1e}{Classical Quantum Gravity \textbf{36}, 195001 (2019)}.
+\bibitem{Bousso2012} R. Bousso and L. Susskind, Multiverse interpretation of quantum mechanics, \href{https://doi.org/10.1103/PhysRevD.85.045007}{Phys. Rev. D \textbf{85}, 045007 (2012)}.
+\bibitem{Mirbabayi2021} M. Mirbabayi, Markovian dynamics in de Sitter, \href{https://doi.org/10.1088/1475-7516/2021/09/038}{J. Cosmol. Astropart. Phys. \textbf{09} (2021) 038}.
+\bibitem{Strasberg2026} P. Strasberg, J. Schindler, J. Wang, and A. Winter, Approximate decoherence, recoherence and records in isolated quantum systems, \href{https://doi.org/10.48550/arXiv.2601.19703}{arXiv:2601.19703}.
+\bibitem{Pilatowsky2026} S. Pilatowsky-Cameo, J. Cotler, D. Ranard, and C. J. Riedel, Emergent classicality and wavefunction branching in an isolated quantum many-body system, \href{https://doi.org/10.48550/arXiv.2609.19254}{arXiv:2609.19254}.
+\bibitem{Aharonov2017} Y. Aharonov, E. Cohen, and T. Landsberger, The two-time interpretation and macroscopic time-reversibility, \href{https://doi.org/10.3390/e19030111}{Entropy \textbf{19}, 111 (2017)}.
+\bibitem{tHooft2000} G. 't~Hooft, Determinism and dissipation in quantum gravity, Erice lecture, \href{https://doi.org/10.48550/arXiv.hep-th/0003005}{arXiv:hep-th/0003005}.
+\bibitem{Hartle1998} J. B. Hartle, Quantum pasts and the utility of history, \href{https://doi.org/10.1238/Physica.Topical.076a00067}{Phys. Scr. \textbf{T76}, 67 (1998)}.
+\bibitem{Planck2020} N. Aghanim \emph{et al.} (Planck Collaboration), \emph{Planck} 2018 results. VI. Cosmological parameters, \href{https://doi.org/10.1051/0004-6361/201833910}{Astron. Astrophys. \textbf{641}, A6 (2020)}.
+\bibitem{Krauss2000} L. M. Krauss and G. D. Starkman, Life, the universe, and nothing: Life and death in an ever-expanding universe, \href{https://doi.org/10.1086/308434}{Astrophys. J. \textbf{531}, 22 (2000)}.
+\bibitem{Chandrasekaran2023} V. Chandrasekaran, R. Longo, G. Penington, and E. Witten, An algebra of observables for de Sitter space, \href{https://doi.org/10.1007/JHEP02(2023)082}{J. High Energy Phys. \textbf{02} (2023) 082}.
+\bibitem{Code} Kantipudi Charan Sai Sree, Code for ``When do quantum branches become indistinguishable?'' \url{https://github.com/eggshell101/timeline}.
+\bibitem{Scutaru1998} H. Scutaru, Fidelity for displaced squeezed thermal states and the oscillator semigroup, \href{https://doi.org/10.1088/0305-4470/31/15/025}{J. Phys. A \textbf{31}, 3659 (1998)}.
+\bibitem{Fuchs1999} C. A. Fuchs and J. van de Graaf, Cryptographic distinguishability measures for quantum-mechanical states, \href{https://doi.org/10.1109/18.761271}{IEEE Trans. Inf. Theory \textbf{45}, 1216 (1999)}.
+\end{thebibliography}
+\end{document}
