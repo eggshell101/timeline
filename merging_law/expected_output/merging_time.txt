@@ -1,0 +1,8 @@
+lambda = 1e-12 /s, tau = 0.001 s, r = 100 nm
+body                        Gamma (1/s)  merges after (s)
+cesium atom                    1.74e-08          5.74e+07
+sodium cluster, 172 kDa        1.04e-02          9.60e+01
+sphere, 1e9 u                  1.88e+05          1.16e-04
+graphene disk, 10 um           8.15e+06          1.75e-05
+1 g of water                   1.59e+22          3.97e-13
+allowed at this tau: 1.33e-17 < lambda < 3.80e-09 /s (limit from LISA Pathfinder)

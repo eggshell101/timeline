@@ -1,0 +1,343 @@
+% Supplemental Material for "A law that merges the timelines of the whole world"
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,array,booktabs,tabularx,verbatim}
+\usepackage[hypcap=false]{caption}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Supplemental Material for "A law that merges the timelines of the whole world"},
+  pdfauthor={Kantipudi Charan Sai Sree}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetable}{S\arabic{table}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\dd}{\mathrm{d}}
+% code and program output: small type, a little space above and below
+\makeatletter
+\renewcommand{\verbatim@font}{\ttfamily\fontsize{8}{9.6}\selectfont\@noligs}
+\makeatother
+\setlength{\parskip}{4pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\Large\bfseries Supplemental Material for\\[2pt] ``A law that merges the timelines of the whole world:\\[2pt] Delay, energy, and a deciding test''\par}
+\vspace{10pt}
+Kantipudi Charan Sai Sree\\[2pt]
+{\small School of Computer Science and Engineering, Vellore Institute of Technology, Vellore 632014, India}
+\end{center}
+\vspace{6pt}
+
+Three short Python programs stand behind the numbers and figures of the paper. This document lists the files, says what each program does and how to run it, and shows the few functions that carry the physics. The last sections say where to find each number and what the checks cannot tell. All equations, theorems, figures, tables, and references without an S are those of the paper.
+
+The code is at \url{https://github.com/eggshell101/timeline}, in the folder \file{merging\_law}.
+
+\section{The files}
+\begin{verbatim}
+merging_law/
+|-- check_law.py              tests Theorems 1 to 6 on small systems
+|-- merging_time.py           the law for matter: Table II, or the merging time of any small sphere
+|-- law_figures.py            draws Figs. 1 to 4 and prints the numbers of Secs. VII to IX
+|-- figures/                  what law_figures.py draws
+|   |-- law-coin.png          Fig. 1
+|   |-- law-price.png         Fig. 2
+|   |-- law-window.png        Fig. 3
+|   `-- law-test.png          Fig. 4
+|-- expected_output/          what each program printed when we last ran it
+|   |-- check_law.txt
+|   |-- merging_time.txt
+|   `-- law_figures.txt
+`-- supplement/
+    |-- supplemental-material.pdf    this document
+    |-- supplemental-material.tex    its source
+    `-- README.TXT                   a short description in plain text
+\end{verbatim}
+Only one program needs another. \file{law\_figures.py} takes its physics from \file{merging\_time.py}, so keep the two in one folder. \file{check\_law.py} stands alone, and we wanted it that way: it has its own merging function, written a second time, and the two versions agree to six digits. The top folder of the repository belongs to a different paper. Nothing in it is needed here.
+
+\section{How to run the programs}
+\begin{verbatim}
+git clone https://github.com/eggshell101/timeline.git
+cd timeline/merging_law
+pip install numpy matplotlib
+
+python check_law.py
+python merging_time.py
+python law_figures.py
+\end{verbatim}
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\captionof{table}{The three programs. Times are for one run on a machine with four processor cores.}
+\begin{tabularx}{\textwidth}{@{}l l Y r@{}}
+\toprule
+Program & Needs & Result & Time\\
+\midrule
+\file{check\_law.py} & NumPy & Prints one block of results for each theorem and stops with an error if a statement fails & 33 s\\
+\file{merging\_time.py} & NumPy & Prints Table II, or the merging time of the sphere that you describe & below 1 s\\
+\file{law\_figures.py} & NumPy, Matplotlib & Writes the four figures into \file{figures/} and prints the numbers that the captions and Secs. VII to IX quote & 3 s\\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}
+
+We last ran them with Python 3.13.18, NumPy 2.5.3, and Matplotlib 3.11.2. NumPy has to be version 2.0 or newer. Two programs draw random numbers, \file{check\_law.py} for its samples and \file{law\_figures.py} for the coin of Fig.~1. Both start from a fixed seed, so a second run prints the same numbers. Compare yours with the files in \file{expected\_output/}.
+
+\section{\file{check\_law.py}: do the theorems hold on small systems?}
+The program takes Eq.~(4) literally. It draws the random functions $w_i$, solves Eq.~(5) for every draw, and averages. The systems are small, with two to eight levels. The units are $\hbar=1$ and $\tau=1$, and the memory is the Gaussian one.
+
+Everything starts with the random functions:
+\begin{verbatim}
+def noise(runs, n, times, gamma, modes=80, wmax=7.0):
+    """n independent stationary Gaussian fields with covariance gamma * g(t - s)."""
+    dw = wmax / modes
+    w = (np.arange(modes) + 0.5) * dw
+    amp = np.sqrt(gamma * np.exp(-w ** 2 / 2) * dw / np.pi)
+    a, b = rng.normal(size=(2, runs, n, modes)) * amp
+    return a @ np.cos(np.outer(w, times)) + b @ np.sin(np.outer(w, times))      # runs, n, times
+\end{verbatim}
+A Gaussian random function with a given covariance is a sum of waves with random amplitudes. How much each frequency contributes follows from the spectrum of the memory, here $\hat g(\omega)=e^{-\omega^2/2}$. Eighty frequencies up to $7/\tau$ are enough. A finite sum of waves repeats itself sooner or later, in this case after about $72\,\tau$. Our longest run takes $12\,\tau$.
+
+The next two functions move the state:
+\begin{verbatim}
+def step(h, dt):
+    """Evolution operator exp(-i h dt) from the eigenvalues of h."""
+    e, v = np.linalg.eigh(h)
+    return (v * np.exp(-1j * e * dt)[..., None, :]) @ dag(v)
+
+
+def evolve(h, projections, psi, gamma, t, runs, steps, record=()):
+    """State after t averaged over the runs, and the mean of H with its error at the recorded steps."""
+    times = (np.arange(steps) + 0.5) * t / steps
+    w = noise(runs, len(projections), times, gamma)
+    states = np.broadcast_to(psi, (runs, len(psi))).copy()[..., None]
+    out = {}
+    for k in range(steps):
+        v = np.einsum("ri,iab->rab", w[:, :, k], projections)
+        states = step(h + v, t / steps) @ states
+        if k + 1 in record:
+            e = np.einsum("ra,ab,rb->r", states[..., 0].conj(), h, states[..., 0]).real
+            out[k + 1] = (e.mean(), e.std() / np.sqrt(runs))
+    return np.einsum("ra,rb->ab", states[..., 0], states[..., 0].conj()) / runs, out
+\end{verbatim}
+Within one time step the Hamiltonian and the random functions stay constant, and \file{step} computes the evolution from the eigenvalues of the matrix. A single run is therefore unitary up to rounding, and nothing merges in it. The merger appears in the last line, where the program averages $|\psi\rangle\langle\psi|$ over all runs. This is the point made below Eq.~(7) of the paper.
+
+The checks themselves are short.
+
+\textbf{Theorem 1.} Three systems whose alternatives have settled, with $12\,000$ runs each. We compare the averaged density matrix with Eq.~(10), element by element. The largest error is $0.0028$, in line with the sampling error.
+
+\textbf{Theorem 2.} Six systems with a history. For a time $4\,\tau$ the Hamiltonian mixes the alternatives and changes as it does so. Then they settle, while the same random functions go on. The program measures the interference that is left $2\,\tau$, $4\,\tau$, and $6\,\tau$ later and divides it by the bound of Eq.~(12). Interference that has vanished still leaves sampling noise behind, so we first subtract $2/\sqrt{6000}$, about two standard errors for 6000 runs. The largest ratio is $0.206$.
+
+\textbf{Theorem 3.} Twenty random Hamiltonians, initial states, rates, and times. The distance from the ordinary evolution reaches at most $0.497$ of $\Gamma F(t)$.
+
+\textbf{Theorem 4.} Sixteen random systems with two to four alternatives, all started in the ground state. The largest energies range from $0.5$ to $30\,\hbar/\tau$. After we subtract two standard errors, the energy change never exceeds $0.242$ of the bound in Eq.~(14), in slow and fast systems alike.
+
+\textbf{Theorem 5.} The maximum of $(1-\cos x)/x$ is $0.72461$, which gives the $0.1725$ of Eq.~(16). At the worst frequency the price times the delay is $0.2420\,\hbar\Gamma$ for the Gaussian memory, $0.2500\,\hbar\Gamma$ for the exponential one, and $0.2415\,\hbar\Gamma$ for the triangle. A sample of $20\,000$ runs then tests Eq.~(15) itself: a weakly coupled two-level system absorbs $0.226\,\hbar\Gamma/\tau$ between $6\,\tau$ and $12\,\tau$, and the formula gives $0.231$.
+
+\textbf{Theorem 6.} With exchanges, the merging function turns into a sum over pairs of intervals, and for the Gaussian memory each pair has a closed form:
+\begin{verbatim}
+def F_exchanged(t, theta):
+    """The same with a sign that changes every theta, summed over pairs of intervals.
+
+    G is a second antiderivative of g, so each pair of intervals has a closed form."""
+    def G(x):
+        return x / 2 * erf(x / np.sqrt(2)) + g(x)
+    n = round(t / theta)
+    return sum((n - abs(k)) * (-1) ** k * (G((k + 1) * theta) - 2 * G(k * theta) + G((k - 1) * theta))
+               for k in range(1 - n, n))
+\end{verbatim}
+Between $12\,\tau$ and $24\,\tau$ this sum grows at the rate of Eq.~(22) to five digits, for $\theta=3\,\tau$, $\tau$, and $\tau/2$. A sample with five exchanges keeps the contrast $0.7466\pm0.0031$. The formula gives $0.7458$. Without exchanges, only $0.0055$ would be left.
+
+\section{\file{merging\_time.py}: how long can a body rest in two places?}
+Run without options, the program prints Table II. With a mass it computes a single sphere:
+\begin{verbatim}
+$ python merging_time.py --mass 1e9
+lambda = 1e-12 /s, tau = 0.001 s, r = 100 nm
+sphere of 1e+09 u, radius 56.5 nm, places 100 nm apart
+Gamma = 1.88e+05 /s, merges after 1.16e-04 s
+allowed at this tau: 1.33e-17 < lambda < 3.80e-09 /s (limit from LISA Pathfinder)
+\end{verbatim}
+The options are \file{-{}-mass} in atomic mass units, \file{-{}-distance} between the two places in nm, \file{-{}-density} in kg/m$^3$, \file{-{}-rate} for $\lambda$ in s$^{-1}$, and \file{-{}-settling} for $\tau$ in s. The last line of the output says which $\lambda$ present experiments allow at that settling time, so you see at once whether an example lies inside the window of Fig.~3.
+
+Two functions do most of the work. The first is the merging function of Eq.~(8):
+\begin{verbatim}
+def F(T, tau, v=0.0):
+    """Merging function, Eq. (8): the memory integrated over all pairs of times in [0, T].
+
+    v is the speed of the body through the resting field, across the line between the two places."""
+    width = min(T, 12 * tau, 12 * R / v if v else np.inf)
+    u = np.linspace(0, width, 4001)
+    return 2 * np.trapezoid((T - u) * g(u, tau) * np.exp(-(v * u / (2 * R)) ** 2), u)
+\end{verbatim}
+After twelve settling times the Gaussian memory is negligible, and the grid can stop there. The speed \file{v} matters for bodies in flight. They leave the region that remembers them, which is why the sodium clusters drop out of Fig.~3 so early.
+
+The second function replaces Eq.~(21) when a body is not small against the range $r$:
+\begin{verbatim}
+def sphere(mass, d, density=2200.0):
+    """A homogeneous sphere: nucleons, radius in m, and Gamma / lambda for the distance d."""
+    N = mass / M0
+    a = (3 * mass / (4 * np.pi * density)) ** (1 / 3)
+    q = np.linspace(1e-6, 12 / R, 20001)            # wave numbers in 1/m
+    x = q * a
+    form = np.where(x < 1e-3, 1.0, 3 * (np.sin(x) - x * np.cos(x)) / np.maximum(x, 1e-30) ** 3)
+    weight = q ** 2 * np.exp(-(q * R) ** 2)
+    part = np.trapezoid(weight * form ** 2 * (1 - np.sinc(q * d / np.pi)), q)
+    return N, a, N ** 2 * part / np.trapezoid(weight, q)
+\end{verbatim}
+A sphere of $10^9$~u has a radius of 56~nm, and its nucleons no longer act fully together at $r=100$~nm. Summing over all pairs of nucleons in a homogeneous sphere of radius $a$ gives
+\begin{equation}
+\frac{\Gamma}{\lambda}=N^2\,\frac{\int_0^\infty\!\dd q\,q^2e^{-q^2r^2}f(qa)^2\bigl[1-\frac{\sin qd}{qd}\bigr]}{\int_0^\infty\!\dd q\,q^2e^{-q^2r^2}},\qquad f(x)=\frac{3(\sin x-x\cos x)}{x^3}.
+\label{eq:sphere}
+\end{equation}
+For a point, $f=1$, and Eq.~\eqref{eq:sphere} is Eq.~(21) again. At $d=100$~nm the sphere of $10^9$~u reaches $0.190\,N^2$ where a point would reach $0.221\,N^2$.
+
+Three more functions bring in the experiments. \file{upper\_limits} returns the six limits of Table I for any settling time, \file{lower\_limit} returns the smallest $\lambda$ that still merges a visible speck within 10~ms, and \file{merging\_time} finds the moment at which $\Gamma F=1$. Table~\ref{tab:inputs} lists what they take from the literature.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\captionof{table}{\label{tab:inputs}Numbers taken from the literature. The references are those of the paper.}
+\begin{tabularx}{\textwidth}{@{}l Y l@{}}
+\toprule
+Experiment & Input & Reference\\
+\midrule
+X rays from xenon & $\lambda<3.7\times10^{-17}$~s$^{-1}$; lowest energy 1~keV & [27]\\
+Heat in cold solids & $\lambda<3.3\times10^{-11}$~s$^{-1}$; typical speed of sound 3000~m/s & [28, 29]\\
+Cantilever & $\lambda<2.0\times10^{-10}$~s$^{-1}$; frequency 3532.7~Hz & [29, 30]\\
+LISA Pathfinder & $\lambda<3.8\times10^{-9}$~s$^{-1}$; frequency 1~mHz (our choice) & [29, 31]\\
+Sodium clusters & 172~kDa, places 133~nm apart, 0.983~m of flight at 160~m/s, 0.78 of the expected contrast & [32]\\
+Cesium atoms & places 1.9~$\mu$m apart for 70~s, contrast $0.0286\pm0.0100$, at first about 0.5 & [33]\\
+Visible speck & graphene disk of 10~$\mu$m radius with $7.6\times10^{-7}$~kg/m$^2$, merged within 10~ms & [10]\\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}
+
+\section{\file{law\_figures.py}: how the figures are made}
+The program writes one picture file for each of the four figures. Table~\ref{tab:figures} says what is computed for every panel.
+\begin{center}
+\begin{minipage}{\textwidth}
+\captionof{table}{\label{tab:figures}What stands behind each figure.}
+\begin{tabularx}{\textwidth}{@{}l l Y@{}}
+\toprule
+Figure & File & Computation\\
+\midrule
+1(a) & \file{law-coin.png} & The function \file{coin} solves Eq.~(5) for a coin that turns with the angular frequency $6/\tau$, at $\Gamma\tau=1.5$, in 6000 runs of 1400 steps. For the merger without delay it solves Eq.~(3) directly.\\
+1(b) & & $F(t)$ from \file{merging\_time.py}\\
+2(a) & \file{law-price.png} & Eq.~(15) times the delay, for three memories and without delay, with the bound of Theorem 5\\
+2(b) & & The bounds of Theorems 4 and 5 against the delay\\
+3 & \file{law-window.png} & \file{upper\_limits} and \file{lower\_limit} at 700 settling times\\
+4(a) & \file{law-test.png} & $e^{-\Gamma F_\theta}$ after 1~s with 0 to 40 exchanges, for $\Gamma=1.5$~s$^{-1}$ and $\tau=0.1$~s\\
+4(b) & & The $\lambda$ at which $\Gamma F=0.1$ after 1~s, from \file{sphere}, for three masses at $d=100$~nm\\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}
+Give the program a folder name, as in \file{python law\_figures.py myfolder}, and it writes the figures there instead.
+
+\section{Where to find a number}
+In the output every block of numbers starts with a name, such as ``Theorem 5'' or ``Fig.~3.'' Table~\ref{tab:where} leads from a number in the paper to its block.
+\begin{center}
+\begin{minipage}{\textwidth}
+\captionof{table}{\label{tab:where}From the paper to the program and the block that it prints.}
+\begin{tabularx}{\textwidth}{@{}l Y l@{}}
+\toprule
+In the paper & Number & Printed by\\
+\midrule
+Eq.~(16) & $0.1725$ and $\kappa=0.7246$ & \file{check\_law.py}, Theorem 5\\
+Sec.~V & $0.2420$, $0.2500$, $0.2415$ & \file{check\_law.py}, Theorem 5\\
+Sec.~VII & $2.7\times10^{-13}$~s, $4\times10^{-10}$ & \file{law\_figures.py}, Sec.~VII\\
+Sec.~VIII & allowed ranges of $\lambda$ & \file{law\_figures.py}, Fig.~3\\
+Sec.~VIII & $3\times10^{-13}$~W/kg, $10^{-37}$ & \file{law\_figures.py}, Sec.~VIII\\
+Table I & last two rows & \file{law\_figures.py}, Table I\\
+Table II & all rows & \file{merging\_time.py}\\
+Theorem 6 & $5.8\times10^{-3}$, $2\times10^{-9}$ & \file{check\_law.py}, Theorem 6\\
+Sec.~IX & three quarters lost, 97\% kept & \file{law\_figures.py}, Fig.~4(a)\\
+Sec.~IX & 56~nm, $5\times10^{-19}$~s$^{-1}$ & \file{law\_figures.py}, Fig.~4(b)\\
+Appendix B & all numbers & \file{check\_law.py}\\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}
+
+\section{What the checks cannot tell}
+The proofs are in Appendix A and do not rest on these programs. A check on small systems can expose an error, but it cannot prove a theorem.
+
+It can also miss an error. In our samples the quantities bounded by Theorems 2, 3, and 4 stay at half the bound or below, so a bound that is wrong by a factor of two would have passed. All sampled systems have at most eight levels and all of them use the Gaussian memory.
+
+The limits that we carry over to a settling time $\tau$ are estimates. A single frequency stands in for each experiment, and for LISA Pathfinder we chose that frequency ourselves. \file{merging\_time.py} assumes a homogeneous sphere at rest in the field, and it refuses radii and distances above $20~\mu$m, for which we have not tested the integral.
+
+Nothing here is evidence for the law. The programs work out what would follow if it held.
+
+\section{Printed output}
+\file{python check\_law.py}
+\begin{verbatim}
+Theorem 1: settled alternatives keep the factor exp(-Gamma F)
+   (1, 1, 1): factor 0.4812, largest error of the average 0.0010
+   (2, 1): factor 0.3826, largest error of the average 0.0028
+   (2, 2): factor 0.5752, largest error of the average 0.0013
+   F(t) for t = 0.2, 1, 5, 20: 0.0159, 0.3687, 4.2021, 19.2021; t - delay at 20: 19.2021
+Theorem 2: after any history, ||P_i rho P_j||_1 <= exp(-Gamma (F(t) - delay))
+   largest ratio interference / bound: 0.206
+Theorem 3: distance from the ordinary evolution <= Gamma F(t)
+   largest ratio distance / bound: 0.497
+Theorem 4: energy change <= c_n Gamma (g(0) t + 1/2)
+   largest ratio change / bound: 0.242
+Theorem 5: price and delay, best two-level frequency (units hbar Gamma)
+   constant max (1-cos x)/x = 0.72461, lower bound 0.1725 / delay
+   Gaussian     price x delay = 0.2420,  price / upper bound = 0.760
+   exponential  price x delay = 0.2500,  price / upper bound = 0.500
+   triangle     price x delay = 0.2415,  price / upper bound = 0.725
+   Gaussian memory, power between t = 6 and 12: sampled 0.226, formula 0.231
+   (the power starts at 0.303 and falls as the upper level fills)
+Theorem 6: the two alternatives are exchanged every theta
+   theta = 3.0: growth of F_theta per unit time 4.6910e-01, Eq. (22) 4.6910e-01
+   theta = 1.0: growth of F_theta per unit time 5.8295e-03, Eq. (22) 5.8295e-03
+   theta = 0.5: growth of F_theta per unit time 2.1685e-09, Eq. (22) 2.1685e-09
+   contrast after 5 exchanges: sampled 0.7466 +- 0.0031, formula 0.7458
+   contrast without exchanges: 0.0055
+all statements hold
+\end{verbatim}
+\file{python merging\_time.py}
+\begin{verbatim}
+lambda = 1e-12 /s, tau = 0.001 s, r = 100 nm
+body                        Gamma (1/s)  merges after (s)
+cesium atom                    1.74e-08          5.74e+07
+sodium cluster, 172 kDa        1.04e-02          9.60e+01
+sphere, 1e9 u                  1.88e+05          1.16e-04
+graphene disk, 10 um           8.15e+06          1.75e-05
+1 g of water                   1.59e+22          3.97e-13
+allowed at this tau: 1.33e-17 < lambda < 3.80e-09 /s (limit from LISA Pathfinder)
+\end{verbatim}
+\file{python law\_figures.py}
+\begin{verbatim}
+Fig. 1(a), timeline number of the coin: largest while it spins, when it stops, at 7 tau
+   no merger              2.000  2.000  2.000
+   merger without delay   1.519  1.015  1.000
+   merger with delay      1.912  1.762  1.000
+Table I, upper limits on lambda without delay, in 1/s
+   x rays           3.7e-17
+   heat in solids   3.3e-11
+   cantilever       2.0e-10
+   LISA Pathfinder  3.8e-09
+   sodium clusters  3.9e-09
+   cesium atoms     3.1e-06
+Fig. 3, allowed range of lambda in 1/s, and the experiment that sets the upper limit
+   tau = 1e-20 s   1.23e-17 to 3.70e-17   x rays
+   tau = 1e-17 s   1.23e-17 to 3.30e-11   heat in solids
+   tau = 1e-09 s   1.23e-17 to 2.00e-10   cantilever
+   tau = 1e-06 s   1.23e-17 to 2.00e-10   cantilever
+   tau = 1e-03 s   1.33e-17 to 3.80e-09   LISA Pathfinder
+   tau = 1e+00 s   3.08e-15 to 3.80e-09   LISA Pathfinder
+Fig. 4(a), contrast after 0, 5, 10, 20, and 40 exchanges
+   0.251  0.739  0.967  0.993  0.998
+Fig. 4(b), silica spheres held for 1 s, tau = 1 ms
+   1e7 u   radius 12 nm   reveals lambda above 4.62e-15 /s
+   1e8 u   radius 26 nm   reveals lambda above 4.74e-17 /s
+   1e9 u   radius 56 nm   reveals lambda above 5.33e-19 /s
+Sec. VII, the Earth moves at 370 km/s through a field of range 100 nm
+   crossing time 2.7e-13 s, merging rate at tau = 1 ms multiplied by 3.8e-10
+Sec. VIII, heating of a solid at lambda = 1e-12 /s
+   3.0e-13 W/kg without delay, multiplied by 2.3e-37 at tau = 1 ms
+\end{verbatim}
+\end{document}

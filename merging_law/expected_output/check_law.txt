@@ -1,0 +1,25 @@
+Theorem 1: settled alternatives keep the factor exp(-Gamma F)
+   (1, 1, 1): factor 0.4812, largest error of the average 0.0010
+   (2, 1): factor 0.3826, largest error of the average 0.0028
+   (2, 2): factor 0.5752, largest error of the average 0.0013
+   F(t) for t = 0.2, 1, 5, 20: 0.0159, 0.3687, 4.2021, 19.2021; t - delay at 20: 19.2021
+Theorem 2: after any history, ||P_i rho P_j||_1 <= exp(-Gamma (F(t) - delay))
+   largest ratio interference / bound: 0.206
+Theorem 3: distance from the ordinary evolution <= Gamma F(t)
+   largest ratio distance / bound: 0.497
+Theorem 4: energy change <= c_n Gamma (g(0) t + 1/2)
+   largest ratio change / bound: 0.242
+Theorem 5: price and delay, best two-level frequency (units hbar Gamma)
+   constant max (1-cos x)/x = 0.72461, lower bound 0.1725 / delay
+   Gaussian     price x delay = 0.2420,  price / upper bound = 0.760
+   exponential  price x delay = 0.2500,  price / upper bound = 0.500
+   triangle     price x delay = 0.2415,  price / upper bound = 0.725
+   Gaussian memory, power between t = 6 and 12: sampled 0.226, formula 0.231
+   (the power starts at 0.303 and falls as the upper level fills)
+Theorem 6: the two alternatives are exchanged every theta
+   theta = 3.0: growth of F_theta per unit time 4.6910e-01, Eq. (22) 4.6910e-01
+   theta = 1.0: growth of F_theta per unit time 5.8295e-03, Eq. (22) 5.8295e-03
+   theta = 0.5: growth of F_theta per unit time 2.1685e-09, Eq. (22) 2.1685e-09
+   contrast after 5 exchanges: sampled 0.7466 +- 0.0031, formula 0.7458
+   contrast without exchanges: 0.0055
+all statements hold

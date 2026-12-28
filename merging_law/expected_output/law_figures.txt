@@ -1,0 +1,28 @@
+Fig. 1(a), timeline number of the coin: largest while it spins, when it stops, at 7 tau
+   no merger              2.000  2.000  2.000
+   merger without delay   1.519  1.015  1.000
+   merger with delay      1.912  1.762  1.000
+Table I, upper limits on lambda without delay, in 1/s
+   x rays           3.7e-17
+   heat in solids   3.3e-11
+   cantilever       2.0e-10
+   LISA Pathfinder  3.8e-09
+   sodium clusters  3.9e-09
+   cesium atoms     3.1e-06
+Fig. 3, allowed range of lambda in 1/s, and the experiment that sets the upper limit
+   tau = 1e-20 s   1.23e-17 to 3.70e-17   x rays
+   tau = 1e-17 s   1.23e-17 to 3.30e-11   heat in solids
+   tau = 1e-09 s   1.23e-17 to 2.00e-10   cantilever
+   tau = 1e-06 s   1.23e-17 to 2.00e-10   cantilever
+   tau = 1e-03 s   1.33e-17 to 3.80e-09   LISA Pathfinder
+   tau = 1e+00 s   3.08e-15 to 3.80e-09   LISA Pathfinder
+Fig. 4(a), contrast after 0, 5, 10, 20, and 40 exchanges
+   0.251  0.739  0.967  0.993  0.998
+Fig. 4(b), silica spheres held for 1 s, tau = 1 ms
+   1e7 u   radius 12 nm   reveals lambda above 4.62e-15 /s
+   1e8 u   radius 26 nm   reveals lambda above 4.74e-17 /s
+   1e9 u   radius 56 nm   reveals lambda above 5.33e-19 /s
+Sec. VII, the Earth moves at 370 km/s through a field of range 100 nm
+   crossing time 2.7e-13 s, merging rate at tau = 1 ms multiplied by 3.8e-10
+Sec. VIII, heating of a solid at lambda = 1e-12 /s
+   3.0e-13 W/kg without delay, multiplied by 2.3e-37 at tau = 1 ms
